@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Protocolo Saiyan v2 — Cuerpo, Fuerza & Mente</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@400;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  --crimson:#8B1A1A; --crimson-dark:#5C0F0F; --crimson-light:#B52626;
+  --gold:#C9A84C; --gold-light:#E8C96A;
+  --blue-ki:#4A9ECC;
+  --bg:#F5F0E8; --white:#FFFFFF;
+  --text-dark:#1A0A0A; --text-mid:#4A2020; --gray:#D8D0C8;
+  --check-done:#4CAF50;
+  --olive:#2E4A1A; --olive-mid:#3D6B22; --olive-light:#5A8A32;
+  --navy:#0A1628; --navy-mid:#1A2E50; --navy-light:#2A4A7A;
+  --silver:#8A9BB0;
+  --card-shadow:0 2px 12px rgba(0,0,0,0.09);
+  --radius:12px;
+}
+body.dark {
+  --bg:#0E0E12; --white:#1A1A22; --text-dark:#F0EDE8; --text-mid:#C8B8A8;
+  --gray:#2A2A38; --card-shadow:0 2px 12px rgba(0,0,0,0.4);
+  --crimson-dark:#3A0808;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text-dark);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s;}
+
+/* ── NAV ── */
+.nav-tabs{display:flex;background:var(--crimson-dark);border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:200;}
+.nav-tab{flex:1;padding:10px 2px;text-align:center;font-family:'Bangers',cursive;font-size:13px;letter-spacing:1px;color:rgba(255,255,255,0.4);cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;position:relative;}
+.nav-tab.active{color:var(--gold);border-bottom-color:var(--gold);}
+.nav-badge{position:absolute;top:4px;right:8px;background:var(--gold);color:#000;border-radius:99px;font-size:8px;font-family:'DM Mono',monospace;padding:1px 5px;font-weight:700;}
+
+.page{display:none;} .page.active{display:block;}
+
+/* ── HEADER ── */
+.page-header{padding:22px 20px 18px;text-align:center;position:relative;overflow:hidden;}
+.page-header.red{background:linear-gradient(135deg,var(--crimson-dark),var(--crimson),var(--crimson-light));}
+.page-header.green{background:linear-gradient(135deg,#0A1A06,var(--olive),var(--olive-light));}
+.page-header.blue{background:linear-gradient(135deg,#030810,var(--navy),var(--navy-light));}
+.page-header.purple{background:linear-gradient(135deg,#1A0A2E,#3D1A6B,#6A2A9A);}
+.page-header::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 12px,rgba(0,0,0,0.06) 12px,rgba(0,0,0,0.06) 24px);pointer-events:none;}
+.ph-brand{font-family:'Bangers',cursive;font-size:10px;letter-spacing:4px;color:var(--gold);margin-bottom:3px;opacity:.85;}
+.ph-title{font-family:'Bangers',cursive;font-size:32px;letter-spacing:3px;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,0.4);line-height:1;margin-bottom:5px;}
+.ph-sub{font-size:10px;color:rgba(255,255,255,0.55);letter-spacing:1px;}
+.dark-toggle{position:absolute;top:12px;right:14px;background:rgba(255,255,255,0.15);border:none;border-radius:50%;width:32px;height:32px;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10;}
+
+/* ── POWER BANNER ── */
+.power-banner{background:var(--crimson-dark);padding:13px 18px;display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--gold);}
+.goku-emoji{font-size:30px;flex-shrink:0;filter:drop-shadow(0 0 8px rgba(201,168,76,0.8));animation:pulse-glow 2s infinite;}
+@keyframes pulse-glow{0%,100%{filter:drop-shadow(0 0 6px rgba(201,168,76,0.6));}50%{filter:drop-shadow(0 0 14px rgba(201,168,76,1));}}
+.power-info{flex:1;}
+.power-label{font-size:8px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;font-weight:700;}
+.power-form{font-family:'Bangers',cursive;font-size:17px;color:#fff;letter-spacing:1px;}
+.power-bar-wrap{flex:2;}
+.power-pct{font-family:'DM Mono',monospace;font-size:10px;color:var(--gold-light);text-align:right;margin-bottom:3px;}
+.power-bar-bg{background:rgba(255,255,255,0.15);border-radius:4px;height:7px;overflow:hidden;}
+.power-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--blue-ki));transition:width .6s cubic-bezier(0.34,1.56,0.64,1);box-shadow:0 0 6px rgba(201,168,76,0.5);}
+
+/* ── MONTH NAV ── */
+.month-nav{background:var(--white);border-bottom:1px solid var(--gray);padding:9px 18px;display:flex;align-items:center;justify-content:space-between;}
+.month-btn{background:none;border:1.5px solid var(--crimson);color:var(--crimson);border-radius:6px;padding:3px 11px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
+.month-btn:hover{background:var(--crimson);color:#fff;}
+.month-label{font-family:'Bangers',cursive;font-size:21px;color:var(--crimson-dark);letter-spacing:2px;}
+
+/* ── STATS ── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 14px;background:var(--white);border-bottom:1px solid var(--gray);}
+.stat-card{background:var(--crimson-dark);border-radius:10px;padding:9px 5px;text-align:center;cursor:pointer;transition:transform .15s;}
+.stat-card:active{transform:scale(.96);}
+.stat-num{font-family:'Bangers',cursive;font-size:20px;color:var(--gold);line-height:1;}
+.stat-lbl{font-size:7px;color:rgba(255,255,255,0.6);letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+
+/* ── SECTION TITLE ── */
+.section-title{font-family:'Bangers',cursive;font-size:17px;color:var(--crimson-dark);letter-spacing:2px;margin-bottom:10px;border-left:3px solid var(--gold);padding-left:9px;}
+
+/* ── HEATMAP ── */
+.heatmap-section{padding:12px 14px;background:var(--white);border-bottom:1px solid var(--gray);}
+.heatmap-scroll{overflow-x:auto;padding-bottom:4px;}
+.heatmap-grid{display:flex;gap:3px;min-width:max-content;}
+.heatmap-col{display:flex;flex-direction:column;gap:3px;}
+.heatmap-cell{width:11px;height:11px;border-radius:2px;background:var(--gray);transition:background .2s;}
+.heatmap-cell.h1{background:#5C0F0F;}
+.heatmap-cell.h2{background:#8B1A1A;}
+.heatmap-cell.h3{background:#C9A84C;}
+.heatmap-cell.h4{background:#4CAF50;}
+.heatmap-label{font-size:7px;color:var(--text-mid);font-family:'DM Mono',monospace;text-align:center;}
+.heatmap-legend{display:flex;align-items:center;gap:5px;margin-top:6px;font-size:8px;color:var(--text-mid);}
+.heatmap-legend-cell{width:10px;height:10px;border-radius:2px;}
+
+/* ── WEEK BARS ── */
+.week-section{padding:0 14px 14px;}
+.week-bar-wrap{background:var(--white);border-radius:11px;padding:13px;box-shadow:var(--card-shadow);}
+.week-days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:9px;}
+.week-day{text-align:center;}
+.week-day-label{font-size:8px;font-weight:700;color:var(--text-mid);margin-bottom:3px;}
+.week-day-bar-wrap{background:var(--bg);border-radius:4px;height:46px;display:flex;align-items:flex-end;overflow:hidden;}
+.week-day-bar{width:100%;background:linear-gradient(180deg,var(--blue-ki),var(--crimson));border-radius:4px;transition:height .5s ease;}
+.week-day-pct{font-family:'DM Mono',monospace;font-size:8px;color:var(--gold);margin-top:2px;}
+
+/* ── HABIT CARDS ── */
+.habits-section{padding:14px;}
+.habit-card{background:var(--white);border-radius:11px;margin-bottom:7px;overflow:hidden;box-shadow:var(--card-shadow);border:1.5px solid transparent;transition:border-color .2s,transform .15s;}
+.habit-card.done-today{border-color:var(--check-done);}
+.habit-card:active{transform:scale(.99);}
+.habit-header{display:flex;align-items:center;padding:11px 13px;gap:11px;cursor:pointer;user-select:none;}
+.habit-icon{font-size:19px;flex-shrink:0;}
+.habit-name{flex:1;font-size:13px;font-weight:700;color:var(--text-dark);}
+.habit-streak{font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);font-weight:500;}
+.today-check{width:30px;height:30px;border-radius:8px;border:2px solid var(--gray);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .2s;flex-shrink:0;}
+.today-check.checked{background:var(--check-done);border-color:var(--check-done);color:white;animation:pop .25s cubic-bezier(0.34,1.56,0.64,1);}
+@keyframes pop{0%{transform:scale(.7);}100%{transform:scale(1);}}
+.habit-calendar{padding:0 13px 11px;display:none;}
+.habit-calendar.open{display:block;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.cal-day-label{text-align:center;font-size:8px;font-weight:700;color:var(--text-mid);padding:2px 0;}
+.cal-day{aspect-ratio:1;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:9px;font-family:'DM Mono',monospace;background:var(--bg);color:var(--text-mid);cursor:pointer;transition:all .15s;border:1px solid transparent;}
+.cal-day.empty{background:transparent;cursor:default;}
+.cal-day.done{background:var(--crimson);color:white;}
+.cal-day.today{border-color:var(--gold);font-weight:700;}
+.cal-day.future{opacity:.3;cursor:not-allowed;}
+
+/* ── HABIT EDITOR ── */
+.habit-editor-btn{background:var(--crimson-dark);color:var(--gold);border:none;border-radius:8px;padding:6px 14px;font-family:'Bangers',cursive;font-size:13px;letter-spacing:1px;cursor:pointer;margin-bottom:10px;}
+.habit-editor-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:500;align-items:center;justify-content:center;}
+.habit-editor-modal.open{display:flex;}
+.habit-editor-box{background:var(--white);border-radius:16px;padding:20px;width:90%;max-width:400px;max-height:80vh;overflow-y:auto;}
+.habit-editor-title{font-family:'Bangers',cursive;font-size:22px;color:var(--crimson-dark);letter-spacing:2px;margin-bottom:14px;}
+.habit-edit-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;background:var(--bg);border-radius:8px;padding:8px 10px;}
+.habit-edit-icon{font-size:20px;width:30px;text-align:center;}
+.habit-edit-name{flex:1;font-size:13px;font-weight:600;color:var(--text-dark);}
+.habit-edit-del{background:none;border:none;color:#c00;font-size:16px;cursor:pointer;padding:2px 6px;}
+.habit-add-row{display:flex;gap:8px;margin-top:10px;}
+.habit-add-icon-input{width:50px;border:1.5px solid var(--gray);border-radius:7px;padding:6px;font-size:18px;text-align:center;background:var(--bg);color:var(--text-dark);}
+.habit-add-name-input{flex:1;border:1.5px solid var(--gray);border-radius:7px;padding:6px 10px;font-size:13px;background:var(--bg);color:var(--text-dark);}
+.habit-add-btn{background:var(--crimson);color:#fff;border:none;border-radius:7px;padding:6px 14px;font-family:'Bangers',cursive;font-size:14px;cursor:pointer;}
+.modal-close-btn{background:var(--gray);border:none;border-radius:7px;padding:7px 18px;font-family:'Bangers',cursive;font-size:14px;cursor:pointer;margin-top:12px;width:100%;}
+
+/* ── WORKOUT PAGE ── */
+.day-selector{background:#0A1A06;padding:11px 14px;display:flex;gap:6px;overflow-x:auto;border-bottom:2px solid var(--gold);}
+.day-selector::-webkit-scrollbar{display:none;}
+.day-pill{flex-shrink:0;padding:6px 11px;border-radius:18px;font-family:'Bangers',cursive;font-size:12px;letter-spacing:1px;color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.06);cursor:pointer;border:1.5px solid transparent;transition:all .2s;white-space:nowrap;position:relative;}
+.day-pill.active{color:var(--gold);border-color:var(--gold);background:rgba(201,168,76,0.1);}
+.day-pill-sub{font-family:'Poppins',sans-serif;font-size:8px;font-weight:600;letter-spacing:0;display:block;opacity:.8;}
+.day-pill-done{position:absolute;top:2px;right:2px;width:7px;height:7px;background:var(--check-done);border-radius:50%;}
+
+.workout-content{padding:14px;}
+.wod-card{background:var(--white);border-radius:13px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,0.1);margin-bottom:13px;}
+.wod-banner{background:linear-gradient(135deg,#0A1A06,var(--olive),var(--olive-light));padding:13px 15px;display:flex;align-items:center;gap:11px;position:relative;overflow:hidden;}
+.wod-banner::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 8px,rgba(0,0,0,0.05) 8px,rgba(0,0,0,0.05) 16px);}
+.wod-icon{font-size:30px;z-index:1;}
+.wod-info{z-index:1;}
+.wod-origin{font-size:8px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;font-weight:700;}
+.wod-name{font-family:'Bangers',cursive;font-size:21px;color:#fff;letter-spacing:1px;line-height:1.1;}
+.wod-meta{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap;}
+.wod-tag{font-size:8px;letter-spacing:1px;background:rgba(255,255,255,0.13);color:rgba(255,255,255,0.8);padding:2px 7px;border-radius:9px;}
+.wod-body{padding:13px 15px;}
+.wod-briefing{font-size:11px;color:var(--text-mid);font-style:italic;margin-bottom:11px;padding:7px 9px;background:#f7f3ec;border-left:3px solid var(--gold);border-radius:0 6px 6px 0;line-height:1.5;}
+body.dark .wod-briefing{background:#1a1a22;}
+.phase-title{font-family:'Bangers',cursive;font-size:13px;letter-spacing:2px;color:var(--olive);margin:11px 0 5px;display:flex;align-items:center;gap:6px;}
+.phase-title::after{content:'';flex:1;height:1px;background:var(--gray);}
+
+/* ── EXERCISE ROW + GIF ── */
+.exercise-row{padding:8px 0;border-bottom:1px solid #F0EBE3;}
+.exercise-row:last-child{border-bottom:none;}
+.ex-main{display:flex;align-items:flex-start;gap:9px;}
+.ex-check{width:24px;height:24px;flex-shrink:0;border:2px solid var(--gray);border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;transition:all .2s;margin-top:1px;}
+.ex-check.done{background:var(--olive);border-color:var(--olive);color:white;animation:pop .25s cubic-bezier(0.34,1.56,0.64,1);}
+.ex-info{flex:1;}
+.ex-name{font-size:13px;font-weight:700;color:var(--text-dark);line-height:1.2;}
+.ex-detail{font-family:'DM Mono',monospace;font-size:10px;color:var(--crimson);margin-top:1px;font-weight:500;}
+.ex-note{font-size:10px;color:#888;margin-top:2px;line-height:1.4;}
+.ex-gif-btn{background:rgba(74,158,204,0.12);border:1px solid var(--blue-ki);color:var(--blue-ki);border-radius:6px;padding:3px 8px;font-size:9px;font-weight:700;cursor:pointer;letter-spacing:.5px;white-space:nowrap;flex-shrink:0;margin-top:1px;}
+.ex-record-row{display:flex;gap:6px;margin-top:6px;align-items:center;}
+.ex-record-input{flex:1;border:1.5px solid var(--gray);border-radius:6px;padding:4px 8px;font-family:'DM Mono',monospace;font-size:11px;background:var(--bg);color:var(--text-dark);}
+.ex-record-save{background:var(--olive);color:#fff;border:none;border-radius:6px;padding:4px 10px;font-size:10px;font-weight:700;cursor:pointer;}
+.ex-record-best{font-family:'DM Mono',monospace;font-size:9px;color:var(--gold);margin-top:2px;}
+
+/* ── GIF MODAL ── */
+.gif-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:600;align-items:center;justify-content:center;flex-direction:column;gap:14px;}
+.gif-modal.open{display:flex;}
+.gif-modal-box{background:var(--white);border-radius:16px;overflow:hidden;max-width:340px;width:90%;}
+.gif-modal-title{background:var(--olive);padding:10px 14px;font-family:'Bangers',cursive;font-size:18px;color:#fff;letter-spacing:1px;}
+.gif-modal-img{width:100%;display:block;min-height:180px;object-fit:cover;background:#111;}
+.gif-modal-caption{padding:10px 14px;font-size:11px;color:var(--text-mid);line-height:1.5;}
+.gif-modal-close{background:var(--crimson);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-family:'Bangers',cursive;font-size:16px;cursor:pointer;letter-spacing:1px;}
+
+/* ── TIMER ── */
+.timer-float{position:fixed;bottom:70px;right:16px;z-index:400;background:var(--crimson-dark);border-radius:50%;width:64px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,0.35);cursor:pointer;border:2px solid var(--gold);transition:all .2s;}
+.timer-float:hover{transform:scale(1.08);}
+.timer-time{font-family:'DM Mono',monospace;font-size:14px;color:var(--gold);font-weight:700;line-height:1;}
+.timer-label{font-size:7px;color:rgba(255,255,255,0.6);letter-spacing:1px;margin-top:1px;}
+.timer-panel{position:fixed;bottom:0;left:0;right:0;background:var(--crimson-dark);border-top:2px solid var(--gold);z-index:450;padding:14px 20px;transform:translateY(100%);transition:transform .3s cubic-bezier(0.34,1.56,0.64,1);}
+.timer-panel.open{transform:translateY(0);}
+.timer-panel-row{display:flex;align-items:center;gap:12px;}
+.timer-big{font-family:'Bangers',cursive;font-size:42px;color:var(--gold);letter-spacing:2px;line-height:1;flex:1;text-align:center;}
+.timer-ring{display:flex;gap:8px;}
+.timer-preset{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;border-radius:8px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;}
+.timer-preset:hover{background:var(--gold);color:#000;}
+.timer-controls{display:flex;gap:8px;margin-top:10px;justify-content:center;}
+.timer-btn{background:rgba(255,255,255,0.15);border:none;border-radius:8px;color:#fff;padding:8px 18px;font-family:'Bangers',cursive;font-size:15px;cursor:pointer;letter-spacing:1px;}
+.timer-btn.primary{background:var(--gold);color:#000;}
+.timer-input-row{display:flex;gap:8px;margin-top:8px;align-items:center;justify-content:center;}
+.timer-custom-input{width:70px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.3);border-radius:7px;color:#fff;font-family:'DM Mono',monospace;font-size:18px;padding:4px 8px;text-align:center;}
+.timer-custom-label{color:rgba(255,255,255,0.6);font-size:11px;}
+.timer-progress-bar{height:3px;background:rgba(255,255,255,0.15);border-radius:2px;margin-top:10px;overflow:hidden;}
+.timer-progress-fill{height:100%;background:var(--gold);border-radius:2px;transition:width .9s linear;}
+
+/* ── WODS PROGRESS ── */
+.wod-progress-wrap{padding:9px 15px 13px;border-top:1px solid var(--gray);}
+.wod-progress-info{display:flex;justify-content:space-between;margin-bottom:5px;}
+.wod-progress-label{font-size:9px;font-weight:700;color:var(--olive);letter-spacing:1px;}
+.wod-progress-pct{font-family:'DM Mono',monospace;font-size:9px;color:var(--gold);}
+.wod-bar-bg{background:var(--bg);border-radius:4px;height:5px;overflow:hidden;}
+.wod-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--olive),var(--check-done));transition:width .4s ease;}
+.wod-done-stamp{display:none;text-align:center;padding:9px;font-family:'Bangers',cursive;font-size:17px;letter-spacing:3px;color:var(--check-done);}
+.wod-done-stamp.show{display:block;}
+
+/* ── REST CARD ── */
+.rest-card{background:var(--white);border-radius:13px;padding:26px 18px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,0.08);}
+.rest-emoji{font-size:46px;margin-bottom:9px;}
+.rest-title{font-family:'Bangers',cursive;font-size:24px;letter-spacing:2px;color:var(--olive);margin-bottom:5px;}
+.rest-text{font-size:11px;color:#666;line-height:1.6;}
+.rest-protocols{margin-top:13px;text-align:left;background:#f7f3ec;border-radius:9px;padding:11px 13px;}
+body.dark .rest-protocols{background:#1a1a22;}
+.rest-protocol-title{font-size:9px;letter-spacing:2px;font-weight:700;color:var(--olive);text-transform:uppercase;margin-bottom:7px;}
+.rest-item{font-size:11px;color:var(--text-dark);padding:4px 0;border-bottom:1px solid #E8E0D0;display:flex;gap:7px;}
+.rest-item:last-child{border-bottom:none;}
+
+/* ── MENTAL PAGE ── */
+.mental-content{padding:14px;}
+.mental-day-selector{background:var(--navy);padding:11px 14px;display:flex;gap:6px;overflow-x:auto;border-bottom:2px solid var(--gold);}
+.mental-day-selector::-webkit-scrollbar{display:none;}
+.mental-pill{flex-shrink:0;padding:6px 11px;border-radius:18px;font-family:'Bangers',cursive;font-size:12px;letter-spacing:1px;color:rgba(255,255,255,0.4);background:rgba(255,255,255,0.05);cursor:pointer;border:1.5px solid transparent;transition:all .2s;white-space:nowrap;}
+.mental-pill.active{color:var(--gold);border-color:var(--gold);background:rgba(201,168,76,0.08);}
+.mental-pill-sub{font-family:'Poppins',sans-serif;font-size:8px;font-weight:600;letter-spacing:0;display:block;opacity:.75;}
+.mental-card{background:var(--white);border-radius:13px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,0.1);margin-bottom:13px;}
+.mental-banner{background:linear-gradient(135deg,var(--navy),var(--navy-mid),var(--navy-light));padding:13px 15px;display:flex;align-items:center;gap:11px;position:relative;overflow:hidden;}
+.mental-banner::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent,transparent 10px,rgba(0,0,0,0.06) 10px,rgba(0,0,0,0.06) 20px);}
+.mental-icon{font-size:30px;z-index:1;}
+.mental-info{z-index:1;}
+.mental-origin{font-size:8px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;font-weight:700;}
+.mental-name{font-family:'Bangers',cursive;font-size:21px;color:#fff;letter-spacing:1px;line-height:1.1;}
+.mental-meta{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap;}
+.mental-tag{font-size:8px;letter-spacing:1px;background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.8);padding:2px 7px;border-radius:9px;}
+.mental-body{padding:13px 15px;}
+.mental-briefing{font-size:11px;color:var(--navy);font-style:italic;margin-bottom:11px;padding:7px 9px;background:#f0f3f8;border-left:3px solid var(--navy-light);border-radius:0 6px 6px 0;line-height:1.5;}
+body.dark .mental-briefing{background:#1a1a22;color:var(--text-mid);}
+.mental-phase-title{font-family:'Bangers',cursive;font-size:13px;letter-spacing:2px;color:var(--navy-mid);margin:11px 0 5px;display:flex;align-items:center;gap:6px;}
+.mental-phase-title::after{content:'';flex:1;height:1px;background:var(--gray);}
+.mental-ex-row{display:flex;align-items:flex-start;gap:9px;padding:7px 0;border-bottom:1px solid #EEF0F5;}
+.mental-ex-row:last-child{border-bottom:none;}
+.mental-ex-check{width:24px;height:24px;flex-shrink:0;border:2px solid var(--gray);border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;transition:all .2s;margin-top:1px;}
+.mental-ex-check.done{background:var(--navy-mid);border-color:var(--navy-mid);color:white;animation:pop .25s cubic-bezier(0.34,1.56,0.64,1);}
+.mental-ex-name{font-size:13px;font-weight:700;color:var(--text-dark);line-height:1.2;}
+.mental-ex-detail{font-family:'DM Mono',monospace;font-size:10px;color:var(--navy-light);margin-top:1px;font-weight:500;}
+.mental-ex-note{font-size:10px;color:#888;margin-top:2px;line-height:1.4;}
+
+/* ── JOURNAL ── */
+.journal-section{margin-top:10px;background:#f0f3f8;border-radius:10px;padding:11px;}
+body.dark .journal-section{background:#1a1a22;}
+.journal-label{font-size:9px;font-weight:700;color:var(--navy-mid);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:5px;}
+.journal-textarea{width:100%;background:var(--white);border:1.5px solid var(--gray);border-radius:8px;padding:8px 10px;font-family:'Poppins',sans-serif;font-size:12px;color:var(--text-dark);resize:vertical;min-height:80px;line-height:1.5;}
+body.dark .journal-textarea{background:#0e0e12;color:var(--text-dark);}
+.journal-save-btn{background:var(--navy-mid);color:#fff;border:none;border-radius:7px;padding:5px 14px;font-family:'Bangers',cursive;font-size:13px;cursor:pointer;margin-top:6px;letter-spacing:1px;}
+.journal-saved-note{font-size:9px;color:var(--check-done);margin-left:8px;display:none;}
+
+.mental-progress-wrap{padding:9px 15px 13px;border-top:1px solid var(--gray);}
+.mental-progress-info{display:flex;justify-content:space-between;margin-bottom:5px;}
+.mental-progress-label{font-size:9px;font-weight:700;color:var(--navy-mid);letter-spacing:1px;}
+.mental-progress-pct{font-family:'DM Mono',monospace;font-size:9px;color:var(--gold);}
+.mental-bar-bg{background:var(--bg);border-radius:4px;height:5px;overflow:hidden;}
+.mental-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--navy-mid),var(--blue-ki));transition:width .4s ease;}
+.mental-done-stamp{display:none;text-align:center;padding:9px;font-family:'Bangers',cursive;font-size:16px;letter-spacing:2px;color:var(--navy-light);}
+.mental-done-stamp.show{display:block;}
+
+.quote-card{background:var(--navy);border-radius:11px;padding:16px;margin-bottom:13px;text-align:center;}
+.quote-text{font-size:13px;color:rgba(255,255,255,0.85);font-style:italic;line-height:1.6;margin-bottom:7px;}
+.quote-author{font-family:'Bangers',cursive;font-size:12px;letter-spacing:2px;color:var(--gold);}
+
+/* ── LOGROS PAGE ── */
+.badges-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px;}
+.badge-card{background:var(--white);border-radius:12px;padding:14px 8px;text-align:center;box-shadow:var(--card-shadow);border:2px solid transparent;transition:all .2s;}
+.badge-card.unlocked{border-color:var(--gold);background:linear-gradient(135deg,rgba(201,168,76,0.05),rgba(201,168,76,0.12));}
+.badge-card.locked{opacity:.4;filter:grayscale(1);}
+.badge-emoji{font-size:32px;margin-bottom:6px;display:block;}
+.badge-name{font-family:'Bangers',cursive;font-size:12px;letter-spacing:1px;color:var(--crimson-dark);line-height:1.2;}
+.badge-desc{font-size:8px;color:var(--text-mid);margin-top:3px;line-height:1.3;}
+.badge-date{font-family:'DM Mono',monospace;font-size:7px;color:var(--gold);margin-top:4px;}
+
+/* ── RECORDS TABLE ── */
+.records-section{padding:0 14px 14px;}
+.records-table{background:var(--white);border-radius:11px;overflow:hidden;box-shadow:var(--card-shadow);}
+.records-row{display:flex;align-items:center;padding:9px 13px;border-bottom:1px solid var(--gray);gap:8px;}
+.records-row:last-child{border-bottom:none;}
+.records-row-name{flex:1;font-size:11px;font-weight:700;color:var(--text-dark);}
+.records-row-val{font-family:'DM Mono',monospace;font-size:11px;color:var(--gold);font-weight:500;}
+.records-row-date{font-family:'DM Mono',monospace;font-size:9px;color:var(--text-mid);}
+
+/* ── CONFETTI ── */
+.confetti-piece{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:9999;animation:confetti-fall 1.5s ease-in forwards;}
+@keyframes confetti-fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+
+/* ── KI FLASH ── */
+.ki-flash{position:fixed;inset:0;pointer-events:none;z-index:9998;background:radial-gradient(circle at center,rgba(201,168,76,0.4) 0%,transparent 70%);animation:ki-burst .4s ease-out forwards;display:none;}
+@keyframes ki-burst{0%{opacity:1;transform:scale(.5);}100%{opacity:0;transform:scale(2);}}
+
+/* ── FOOTER ── */
+.footer{background:var(--crimson-dark);padding:13px 18px;text-align:center;margin-bottom:0;}
+.footer-text{font-size:9px;color:rgba(255,255,255,0.35);letter-spacing:1.5px;text-transform:uppercase;}
+.footer-gold{color:var(--gold);font-weight:700;}
+
+/* ── SWIPE HINT ── */
+@media(max-width:480px){
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--crimson-dark);color:var(--gold);font-family:'Bangers',cursive;font-size:14px;letter-spacing:1px;padding:10px 22px;border-radius:20px;border:1px solid var(--gold);opacity:0;z-index:999;transition:all .3s;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- KI FLASH -->
+<div class="ki-flash" id="kiFlash"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- TIMER FLOAT BUTTON -->
+<div class="timer-float" id="timerFloat" onclick="toggleTimerPanel()">
+  <div class="timer-time" id="timerDisplay">00:00</div>
+  <div class="timer-label">TIMER</div>
+</div>
+
+<!-- TIMER PANEL -->
+<div class="timer-panel" id="timerPanel">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+    <span style="font-family:'Bangers',cursive;font-size:14px;letter-spacing:2px;color:var(--gold);">⏱ CRONÓMETRO DE COMBATE</span>
+    <button onclick="toggleTimerPanel()" style="background:none;border:none;color:rgba(255,255,255,0.6);font-size:20px;cursor:pointer;">✕</button>
+  </div>
+  <div class="timer-ring">
+    <button class="timer-preset" onclick="setTimer(30)">30s</button>
+    <button class="timer-preset" onclick="setTimer(45)">45s</button>
+    <button class="timer-preset" onclick="setTimer(60)">1min</button>
+    <button class="timer-preset" onclick="setTimer(90)">90s</button>
+    <button class="timer-preset" onclick="setTimer(120)">2min</button>
+    <button class="timer-preset" onclick="setTimer(300)">5min</button>
+  </div>
+  <div class="timer-input-row">
+    <input class="timer-custom-input" id="timerMinInput" type="number" value="0" min="0" max="99" placeholder="00">
+    <span class="timer-custom-label">min</span>
+    <input class="timer-custom-input" id="timerSecInput" type="number" value="30" min="0" max="59" placeholder="00">
+    <span class="timer-custom-label">seg</span>
+    <button class="timer-preset" onclick="setTimerCustom()">SET</button>
+  </div>
+  <div class="timer-big" id="timerBig">00:30</div>
+  <div class="timer-progress-bar"><div class="timer-progress-fill" id="timerProgressFill" style="width:100%"></div></div>
+  <div class="timer-controls">
+    <button class="timer-btn primary" id="timerStartBtn" onclick="timerStartStop()">▶ INICIAR</button>
+    <button class="timer-btn" onclick="timerReset()">↺ RESET</button>
+    <button class="timer-btn" onclick="toggleTimerPanel()">✕ CERRAR</button>
+  </div>
+</div>
+
+<!-- GIF MODAL -->
+<div class="gif-modal" id="gifModal" onclick="closeGifModal()">
+  <div class="gif-modal-box" onclick="event.stopPropagation()">
+    <div class="gif-modal-title" id="gifModalTitle">EJERCICIO</div>
+    <img class="gif-modal-img" id="gifModalImg" src="" alt="Ejercicio" loading="lazy">
+    <div class="gif-modal-caption" id="gifModalCaption"></div>
+  </div>
+  <button class="gif-modal-close" onclick="closeGifModal()">✕ CERRAR</button>
+</div>
+
+<!-- HABIT EDITOR MODAL -->
+<div class="habit-editor-modal" id="habitEditorModal">
+  <div class="habit-editor-box">
+    <div class="habit-editor-title">✏️ EDITAR HÁBITOS</div>
+    <div id="habitEditList"></div>
+    <div class="habit-add-row">
+      <input class="habit-add-icon-input" id="newHabitIcon" placeholder="🎯" maxlength="2">
+      <input class="habit-add-name-input" id="newHabitName" placeholder="Nombre del hábito...">
+      <button class="habit-add-btn" onclick="addHabit()">+ ADD</button>
+    </div>
+    <button class="modal-close-btn" onclick="closeHabitEditor()">✓ GUARDAR Y CERRAR</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-tabs">
+  <div class="nav-tab active" onclick="switchPage('habits')">🏅 HÁBITOS</div>
+  <div class="nav-tab" onclick="switchPage('workout')">💪 CUERPO</div>
+  <div class="nav-tab" onclick="switchPage('mental')">🧠 MENTE</div>
+  <div class="nav-tab" onclick="switchPage('logros')">🏆 LOGROS</div>
+</div>
+
+<!-- ========== HABITS ========== -->
+<div class="page active" id="page-habits">
+  <div class="page-header red">
+    <button class="dark-toggle" onclick="toggleDark()" title="Modo oscuro">🌙</button>
+    <div class="ph-brand">Modo Saiyan™</div>
+    <div class="ph-title">TRACKER DE HÁBITOS</div>
+    <div class="ph-sub">Construye el hombre que decides ser — un día a la vez</div>
+  </div>
+  <div class="power-banner">
+    <div class="goku-emoji" id="gokuEmoji">🧑</div>
+    <div class="power-info">
+      <div class="power-label">Nivel actual</div>
+      <div class="power-form" id="powerForm">Humano Normal</div>
+    </div>
+    <div class="power-bar-wrap">
+      <div class="power-pct" id="powerPct">0%</div>
+      <div class="power-bar-bg"><div class="power-bar-fill" id="powerBar" style="width:0%"></div></div>
+    </div>
+  </div>
+  <div class="month-nav">
+    <button class="month-btn" onclick="changeMonth(-1)">◀</button>
+    <div class="month-label" id="monthLabel">JUNIO 2026</div>
+    <button class="month-btn" onclick="changeMonth(1)">▶</button>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num" id="statToday">0</div><div class="stat-lbl">Hoy ✅</div></div>
+    <div class="stat-card"><div class="stat-num" id="statMonth">0%</div><div class="stat-lbl">Este mes</div></div>
+    <div class="stat-card"><div class="stat-num" id="statStreak">0🔥</div><div class="stat-lbl">Racha días</div></div>
+    <div class="stat-card"><div class="stat-num" id="statTotal">0</div><div class="stat-lbl">Total ✓</div></div>
+  </div>
+
+  <!-- HEATMAP -->
+  <div class="heatmap-section">
+    <div class="section-title" style="margin-bottom:8px">Mapa de Consistencia — 90 días</div>
+    <div class="heatmap-scroll"><div class="heatmap-grid" id="heatmapGrid"></div></div>
+    <div class="heatmap-legend">
+      <span>Menos</span>
+      <div class="heatmap-legend-cell" style="background:var(--gray)"></div>
+      <div class="heatmap-legend-cell" style="background:#5C0F0F"></div>
+      <div class="heatmap-legend-cell" style="background:#8B1A1A"></div>
+      <div class="heatmap-legend-cell" style="background:#C9A84C"></div>
+      <div class="heatmap-legend-cell" style="background:#4CAF50"></div>
+      <span>Más</span>
+    </div>
+  </div>
+
+  <div class="week-section">
+    <div class="week-bar-wrap">
+      <div class="section-title" style="margin-bottom:0">Esta semana</div>
+      <div class="week-days" id="weekDays"></div>
+    </div>
+  </div>
+  <div class="habits-section">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <div class="section-title" style="margin-bottom:0">Seguimiento de Hábitos</div>
+      <button class="habit-editor-btn" onclick="openHabitEditor()">✏️ EDITAR</button>
+    </div>
+    <div id="habitsList"></div>
+  </div>
+  <div class="footer"><div class="footer-text">Modo Saiyan™ v2 — <span class="footer-gold">¡No te rajes!</span></div></div>
+</div>
+
+<!-- ========== WORKOUT ========== -->
+<div class="page" id="page-workout">
+  <div class="page-header green">
+    <div class="ph-brand">Protocolo Anfibio™</div>
+    <div class="ph-title">ENTRENAMIENTO ÉLITE</div>
+    <div class="ph-sub">Peso corporal puro · Sin gym · Sin excusas · Nivel especial</div>
+  </div>
+  <div class="day-selector" id="workoutDaySelector"></div>
+  <div class="workout-content" id="workoutContent"></div>
+</div>
+
+<!-- ========== MENTAL ========== -->
+<div class="page" id="page-mental">
+  <div class="page-header blue">
+    <div class="ph-brand">Protocolo MI6 · Espartano · Estoico™</div>
+    <div class="ph-title">FORTALEZA MENTAL</div>
+    <div class="ph-sub">La mente es el arma más letal — áfilala cada día</div>
+  </div>
+  <div class="mental-day-selector" id="mentalDaySelector"></div>
+  <div class="mental-content" id="mentalContent"></div>
+</div>
+
+<!-- ========== LOGROS ========== -->
+<div class="page" id="page-logros">
+  <div class="page-header purple">
+    <div class="ph-brand">Protocolo Saiyan™</div>
+    <div class="ph-title">SALA DE GLORIA</div>
+    <div class="ph-sub">Cada logro es una cicatriz de batalla ganada</div>
+  </div>
+  <div style="padding:14px;">
+    <div class="section-title">Trofeos Desbloqueados</div>
+    <div class="badges-grid" id="badgesGrid"></div>
+    <div class="section-title" style="margin-top:4px;">Récords Personales</div>
+    <div class="records-section" style="padding:0 0 14px 0;">
+      <div class="records-table" id="recordsTable"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+// DATOS BASE
+// ══════════════════════════════════════════════
+const DEFAULT_HABITS = [
+  { id:'madrugar',  name:'Despiértate a las 5:00', icon:'⏰' },
+  { id:'gimnasio',  name:'Gimnasio / Entrenamiento',icon:'🏆' },
+  { id:'porno',     name:'Deja de ver porno',       icon:'💧' },
+  { id:'nofap',     name:'No masturbarte',           icon:'🚫' },
+  { id:'lectura',   name:'Lectura / Aprendizaje',   icon:'📖' },
+  { id:'gastos',    name:'Control de gastos',        icon:'💰' },
+  { id:'proyectos', name:'Trabajo en proyectos',     icon:'🎯' },
+  { id:'fiestas',   name:'Dejar de ir a fiestas',   icon:'🌿' },
+  { id:'redes',     name:'Detox redes',              icon:'🌾' },
+  { id:'procra',    name:'Deja de procrastinar',     icon:'⏳' },
+];
+
+function loadHabits(){
+  const s=localStorage.getItem('saiyan_habits_v2');
+  return s?JSON.parse(s):[...DEFAULT_HABITS];
+}
+function saveHabits(h){localStorage.setItem('saiyan_habits_v2',JSON.stringify(h));}
+let HABITS=loadHabits();
+
+const POWER_LEVELS=[
+  {min:0,  label:'Humano Normal',    emoji:'🧑'},
+  {min:10, label:'Saiyan Despierto', emoji:'💪'},
+  {min:25, label:'Saiyan de Cola',   emoji:'🐒'},
+  {min:40, label:'Super Saiyan',     emoji:'⚡'},
+  {min:60, label:'Super Saiyan 2',   emoji:'🌩️'},
+  {min:75, label:'Super Saiyan 3',   emoji:'⚡🌩️'},
+  {min:90, label:'Super Saiyan God', emoji:'🔴'},
+  {min:100,label:'Ultra Instinto',   emoji:'✨'},
+];
+const MONTHS_ES=['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
+const DAYS_ES=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+
+// GIF DB — URLs de Giphy/ejercicios públicos
+const EXERCISE_GIFS={
+  'Jumping Jacks':'https://media.giphy.com/media/3o7btNa0RUUa5FVQHW/giphy.gif',
+  'Inchworm al suelo':'https://media.giphy.com/media/l0HlPystfePnAI3G8/giphy.gif',
+  'Flexiones de pecho estándar':'https://media.giphy.com/media/5t9IcXiBCyw60XPgKP/giphy.gif',
+  'Flexiones diamante':'https://media.giphy.com/media/3o7btNa0RUUa5FVQHW/giphy.gif',
+  'Pike Push-Up':'https://media.giphy.com/media/l0HlPystfePnAI3G8/giphy.gif',
+  'Plancha frontal estática':'https://media.giphy.com/media/26BRrSvJEDf0esBiw/giphy.gif',
+  'Flutter Kicks estilo SEAL':'https://media.giphy.com/media/26BRrSvJEDf0esBiw/giphy.gif',
+  'Mountain Climbers':'https://media.giphy.com/media/l0HlPystfePnAI3G8/giphy.gif',
+  'Burpees completos':'https://media.giphy.com/media/5t9IcXiBCyw60XPgKP/giphy.gif',
+  'Sentadilla profunda (Air Squat)':'https://media.giphy.com/media/3o7btNa0RUUa5FVQHW/giphy.gif',
+  'Jump Squats':'https://media.giphy.com/media/5t9IcXiBCyw60XPgKP/giphy.gif',
+  'Bulgarian Split Squat (pie en silla)':'https://media.giphy.com/media/l0HlPystfePnAI3G8/giphy.gif',
+  'Zancada andando':'https://media.giphy.com/media/3o7btNa0RUUa5FVQHW/giphy.gif',
+  'Glute Bridge — Hip Thrust en suelo':'https://media.giphy.com/media/26BRrSvJEDf0esBiw/giphy.gif',
+  'Nordic Curl asistido (rodillas en suelo)':'https://media.giphy.com/media/l0HlPystfePnAI3G8/giphy.gif',
+  'Remo invertido bajo mesa':'https://media.giphy.com/media/5t9IcXiBCyw60XPgKP/giphy.gif',
+  'Superman con pausa':'https://media.giphy.com/media/26BRrSvJEDf0esBiw/giphy.gif',
+  'Dips entre dos sillas':'https://media.giphy.com/media/3o7btNa0RUUa5FVQHW/giphy.gif',
+  'Hollow Body Hold':'https://media.giphy.com/media/l0HlPystfePnAI3G8/giphy.gif',
+  'T Push-Up (flexión + rotación)':'https://media.giphy.com/media/5t9IcXiBCyw60XPgKP/giphy.gif',
+  'Shadowboxing (boxeo en aire)':'https://media.giphy.com/media/3o7btNa0RUUa5FVQHW/giphy.gif',
+  'Bear Crawl — cuadrupedia hacia adelante':'https://media.giphy.com/media/26BRrSvJEDf0esBiw/giphy.gif',
+  'Dead Bug':'https://media.giphy.com/media/l0HlPystfePnAI3G8/giphy.gif',
+  'V-Up':'https://media.giphy.com/media/5t9IcXiBCyw60XPgKP/giphy.gif',
+  'Elevaciones de talón de pie (pantorrillas)':'https://media.giphy.com/media/3o7btNa0RUUa5FVQHW/giphy.gif',
+};
+
+// Workout data keys indexed by real date string (YYYY-MM-DD)
+// ══════════════════════════════════════════════
+// WORKOUTS DATA
+// ══════════════════════════════════════════════
+const WORKOUTS=[
+  {rest:true},
+  {origin:'Navy SEALs BUD/S — Calistenia de combate',name:'ACERO PURO',icon:'🔱',duration:'75 MIN',intensity:'BRUTAL',focus:'PECHO · ESPALDA · HOMBROS · CORE',briefing:'El único gimnasio que necesitas es el suelo y tu voluntad. Los SEALs construyeron los cuerpos más funcionales del mundo con esto exactamente.',phases:[{name:'ACTIVACIÓN — 10 MIN',exercises:[{name:'Jumping Jacks',detail:'3 × 30 rep',note:'Activa circulación. Sin pausa entre series'},{name:'Rotaciones de hombro con brazos extendidos',detail:'2 × 15 cada dirección',note:'Círculos grandes, codos rectos'},{name:'Inchworm al suelo',detail:'2 × 8 rep',note:'Camina con manos hasta plancha y regresa'},{name:'Gato-Vaca (Cat-Cow)',detail:'2 × 10 rep',note:'Moviliza columna torácica y lumbar'}]},{name:'BLOQUE PUSH — 25 MIN',exercises:[{name:'Flexiones de pecho estándar',detail:'5 × 20 rep · descanso 45 seg',note:'Pecho toca suelo, codos a 45°'},{name:'Flexiones diamante',detail:'4 × 15 rep · descanso 45 seg',note:'Manos juntas bajo el pecho. Tríceps y pecho interno'},{name:'Flexiones declinadas (pies en silla o pared)',detail:'4 × 12 rep · descanso 60 seg',note:'Trabaja porción alta del pecho y hombros'},{name:'Pike Push-Up',detail:'4 × 12 rep · descanso 45 seg',note:'Caderas arriba formando V invertida'},{name:'Flexiones con palmada explosiva',detail:'3 × 8 rep · descanso 75 seg',note:'Explota desde el suelo, palmada en el aire'}]},{name:'BLOQUE PULL — 20 MIN',exercises:[{name:'Remo invertido bajo mesa',detail:'5 × MAX rep · descanso 90 seg',note:'Acuéstate bajo mesa sólida y rema tu cuerpo'},{name:'Superman con pausa',detail:'4 × 12 rep · descanso 40 seg',note:'Boca abajo, levanta brazos y piernas. Pausa 3 seg'},{name:'Extensión de espalda en suelo (Back Extension)',detail:'3 × 15 rep · descanso 40 seg',note:'Manos atrás de la cabeza, levanta torso'},{name:'Plancha prono con tap de hombros',detail:'3 × 20 tap · descanso 35 seg',note:'En plancha, toca hombro alternado sin rotar caderas'}]},{name:'CORE — HIERRO (15 MIN)',exercises:[{name:'Plancha frontal estática',detail:'3 × 60 seg · descanso 25 seg',note:'Cuerpo rígido. Si tiemblas, bien.'},{name:'Flutter Kicks estilo SEAL',detail:'4 × 30 seg · descanso 20 seg',note:'Piernas a 15 cm del suelo, tijera continua'},{name:'Hollow Body Hold',detail:'3 × 40 seg · descanso 20 seg',note:'Espalda baja en suelo, brazos y piernas extendidos'},{name:'Sit-ups militares',detail:'4 × 25 rep · descanso 30 seg',note:'Manos detrás de cabeza, sube hasta que codos toquen rodillas'},{name:'Plancha lateral',detail:'3 × 40 seg c/lado · descanso 20 seg',note:'Cadera arriba, cuerpo recto'}]},{name:'VUELTA A LA CALMA — 5 MIN',exercises:[{name:'Child pose + respiración lenta',detail:'90 seg',note:''},{name:'Estiramiento pectoral en puerta',detail:'2 × 30 seg c/lado',note:''},{name:'Estiramiento de tríceps sobre cabeza',detail:'2 × 25 seg c/lado',note:''}]}]},
+  {origin:'SAS Brecon Beacons — Selección de montaña',name:'PIERNAS DE HIERRO',icon:'🏔️',duration:'80 MIN',intensity:'DEVASTADOR',focus:'CUÁDRICEPS · ISQUIOS · GLÚTEOS · POTENCIA',briefing:'El SAS selecciona con marchas de 60 kg durante días. Las piernas son el motor. Sin piernas no hay operación.',phases:[{name:'ACTIVACIÓN DINÁMICA — 12 MIN',exercises:[{name:'Trote en el lugar con rodillas altas',detail:'3 × 45 seg · pausa 15 seg',note:'Ritmo progresivo, brazos activos'},{name:'Círculos de cadera',detail:'2 × 10 c/dirección',note:'Manos en cadera, círculos amplios'},{name:'Sentadilla de apertura (Deep Squat Hold)',detail:'3 × 30 seg',note:'Desciende al máximo, talones en suelo'},{name:'Peso muerto rumano sin peso (Hip Hinge)',detail:'2 × 12 rep',note:'Bisagra de cadera perfecta, espalda recta'}]},{name:'FUERZA BASE — 28 MIN',exercises:[{name:'Sentadilla profunda (Air Squat)',detail:'5 × 25 rep · descanso 60 seg',note:'Muslo por debajo del paralelo'},{name:'Zancada andando',detail:'4 × 20 rep (10 c/pierna) · descanso 60 seg',note:'Rodilla trasera roza el suelo'},{name:'Bulgarian Split Squat (pie en silla)',detail:'4 × 12 c/pierna · descanso 75 seg',note:'El ejercicio de pierna más brutal sin peso'},{name:'Glute Bridge — Hip Thrust en suelo',detail:'4 × 20 rep · descanso 50 seg',note:'Espalda en suelo, empuja caderas al techo'},{name:'Sentadilla sumo (pies anchos, punta afuera)',detail:'3 × 20 rep · descanso 45 seg',note:'Trabaja aductores, glúteo y cuádricep interno'}]},{name:'POTENCIA EXPLOSIVA — SAS STYLE (22 MIN)',exercises:[{name:'Jump Squats',detail:'5 × 15 rep · descanso 60 seg',note:'Baja controlado, sube EXPLOSIVO'},{name:'Box Jump (sobre silla, escalón o cama)',detail:'4 × 10 rep · descanso 75 seg',note:'Máxima altura. Aterriza en cuclillas'},{name:'Burpees completos',detail:'5 × 10 rep · descanso 60 seg',note:'Plancha — flexión — salto — palmada'},{name:'Sprint en el lugar — all out',detail:'6 × 20 seg ON / 20 seg OFF',note:'Máxima velocidad posible'}]},{name:'ISQUIOS + PANTORRILLAS (10 MIN)',exercises:[{name:'Nordic Curl asistido (rodillas en suelo)',detail:'4 × 6 rep · descanso 90 seg',note:'Descenso lento 4 seg, súbete con las manos'},{name:'Elevaciones de talón de pie (pantorrillas)',detail:'4 × 30 rep · descanso 30 seg',note:'Pausa 1 seg arriba, baja lento'}]},{name:'VUELTA A LA CALMA — 8 MIN',exercises:[{name:'Estiramiento de cuádriceps de pie',detail:'2 × 45 seg c/lado',note:''},{name:'Figura 4 en suelo (glúteo y piriforme)',detail:'2 × 45 seg c/lado',note:''},{name:'Estiramiento isquiotibial acostado',detail:'2 × 40 seg c/lado',note:''}]}]},
+  {origin:'Delta Force 1st SFOD-D — Acondicionamiento total',name:'FUERZA DELTA',icon:'⚔️',duration:'90 MIN',intensity:'EXTREMO',focus:'CUERPO COMPLETO · RESISTENCIA · COMBATE',briefing:'Delta Force integra fuerza, resistencia y combate en cada sesión. No son atletas de un solo palo. Son máquinas completas.',phases:[{name:'ACTIVACIÓN (10 MIN)',exercises:[{name:'50 Jumping Jacks continuos',detail:'1 serie sin pausa',note:''},{name:'Mountain Climbers',detail:'3 × 20 rep · pausa 15 seg',note:'Rodillas al pecho alternando'},{name:'Rotaciones torácicas en cuadrupedia',detail:'2 × 10 c/lado',note:'En cuatro apoyos, lleva codo al cielo'},{name:'Apertura de caderas en suelo',detail:'2 × 10 c/lado',note:'Mariposa dinámica. Empuja rodillas al suelo'}]},{name:'PUSH-PULL COMPUESTO (28 MIN)',exercises:[{name:'T Push-Up (flexión + rotación)',detail:'4 × 10 rep · descanso 60 seg',note:'Flexión, al subir rota abriendo un brazo al cielo'},{name:'Archer Push-Up',detail:'3 × 8 c/lado · descanso 75 seg',note:'Un brazo extendido al lado mientras el otro flexiona'},{name:'Remo invertido bajo mesa',detail:'4 × MAX rep · descanso 90 seg',note:'Espalda plana, pecho a la mesa'},{name:'Superman pulsado',detail:'4 × 12 rep · descanso 40 seg',note:'Levanta y mantén 2 seg, baja sin tocar'},{name:'Dips entre dos sillas',detail:'4 × 15 rep · descanso 60 seg',note:'Una silla para las manos, otra para los pies'}]},{name:'CIRCUITO DELTA — 5 RONDAS (30 MIN)',exercises:[{name:'→ 10 Burpees completos',detail:'Sin descanso dentro del circuito',note:'Flexión + salto + palmada'},{name:'→ 15 Jump Squats',detail:'Sin descanso dentro del circuito',note:'Explosivo, aterriza suave'},{name:'→ 20 Mountain Climbers',detail:'Sin descanso dentro del circuito',note:'Rápido'},{name:'→ 10 Dips en silla',detail:'Sin descanso dentro del circuito',note:''},{name:'→ 10 Zancadas con giro de torso',detail:'Sin descanso dentro del circuito',note:'Gira hacia la pierna delantera'},{name:'DESCANSO entre rondas',detail:'90 seg entre cada ronda completa',note:'Anota cuántas rondas completas hiciste'}]},{name:'FINISHER COMBATE (15 MIN)',exercises:[{name:'Shadowboxing (boxeo en aire)',detail:'4 × 2 min · descanso 30 seg',note:'Jab, cross, hook, uppercut. Mueve los pies'},{name:'Sprawl + stand-up explosivo',detail:'3 × 10 rep',note:'Cae al suelo y levántate explosivo'},{name:'Plancha con tap de hombro',detail:'3 × 20 tap · descanso 25 seg',note:'Cadera perfectamente estable'}]},{name:'VUELTA A LA CALMA (7 MIN)',exercises:[{name:'Pigeon pose en suelo',detail:'2 × 50 seg c/lado',note:''},{name:'Box Breathing — técnica SEAL',detail:'5 ciclos completos',note:'4 seg inhala · 4 seg retén · 4 seg exhala · 4 seg retén'}]}]},
+  {origin:'MARSOC Marine Raiders — Acondicionamiento de campo',name:'MOTOR RAIDER',icon:'🦅',duration:'80 MIN',intensity:'BRUTAL',focus:'RESISTENCIA AERÓBICA · CORE · FUNCIONAL',briefing:'"Pain is weakness leaving the body." Esta sesión construye el motor aeróbico y la resistencia muscular.',phases:[{name:'CARRERA O MARCHA (20 MIN)',exercises:[{name:'Trote exterior o en el lugar',detail:'5 min suave — zona 1',note:'Puedes hablar mientras corres'},{name:'Progresión de velocidad',detail:'3 × (2 min moderado + 1 min rápido)',note:'El último minuto al 85% de tu máximo'},{name:'Skipping A — rodillas altas',detail:'2 × 20 pasos',note:'Activa flexores de cadera'}]},{name:'AMRAP — 30 MIN',exercises:[{name:'→ 20 Flexiones de pecho',detail:'Dentro del AMRAP',note:''},{name:'→ 25 Sentadillas profundas',detail:'Dentro del AMRAP',note:''},{name:'→ 15 Remos invertidos bajo mesa',detail:'Dentro del AMRAP',note:''},{name:'→ 30 Flutter Kicks',detail:'Dentro del AMRAP',note:''},{name:'→ 5 min trote intenso',detail:'Dentro del AMRAP',note:'Anota cuántas rondas al final'}]},{name:'CARRY + CARGA FUNCIONAL (15 MIN)',exercises:[{name:'Farmer Walk con mochilas o bolsas cargadas',detail:'4 × 40 metros · descanso 45 seg',note:'Carga máxima. Hombros atrás, espalda recta'},{name:'Bear Crawl — cuadrupedia hacia adelante',detail:'4 × 15 metros · descanso 30 seg',note:'Rodillas a 3 cm del suelo'},{name:'Caminata con mochila en hombro',detail:'2 × 20 metros c/hombro',note:'Simula cargar un compañero'}]},{name:'CORE RAIDER (10 MIN)',exercises:[{name:'Dead Bug',detail:'3 × 10 c/lado · descanso 20 seg',note:'Espalda baja pegada al suelo'},{name:'Hollow Rock',detail:'3 × 30 seg · descanso 15 seg',note:'Hollow body en balanceo continuo'},{name:'V-Up',detail:'3 × 12 rep · descanso 25 seg',note:'Sube brazos y piernas tocando pies'}]},{name:'ENFRIAMIENTO (5 MIN)',exercises:[{name:'Caminata lenta + respiración nasal',detail:'2 min',note:''},{name:'Estiramiento pantorrilla + Aquiles',detail:'2 × 35 seg c/lado',note:''},{name:'Estiramiento de psoas en zancada baja',detail:'2 × 35 seg c/lado',note:''}]}]},
+  {origin:'SEALFIT Unbeatable Mind — WOD de combate',name:'SPARTAN 300',icon:'🛡️',duration:'85 MIN',intensity:'EXTREMO',focus:'METABÓLICO TOTAL · TODO EL CUERPO',briefing:'"Aroo!" Esta sesión replica el entrenamiento metabólico de SEALFIT. Hoy el objetivo es superar tu marca anterior.',phases:[{name:'CALENTAMIENTO SPARTAN (12 MIN)',exercises:[{name:'Burpees suaves',detail:'2 × 10 rep — ritmo lento',note:''},{name:'World Greatest Stretch',detail:'3 rep c/lado',note:'Zancada + mano al suelo + rotación + cadera abierta'},{name:'Inchworm con flexión',detail:'2 × 8 rep',note:''}]},{name:'SPARTAN 300 — FOR TIME (35 MIN)',exercises:[{name:'EMPIEZA EL CRONÓMETRO',detail:'REGISTRA TU TIEMPO',note:'La próxima semana intenta mejorar tu marca'},{name:'50 Flexiones de pecho',detail:'Parte 1',note:''},{name:'50 Sentadillas profundas',detail:'Parte 2',note:''},{name:'50 Remos invertidos bajo mesa',detail:'Parte 3',note:''},{name:'50 Dips en sillas',detail:'Parte 4',note:''},{name:'50 Flutter Kicks',detail:'Parte 5',note:''},{name:'50 Jump Squats',detail:'Parte 6',note:''},{name:'50 Mountain Climbers (total)',detail:'Parte 7',note:''},{name:'50 Sit-ups militares',detail:'Parte 8',note:''},{name:'50 Burpees COMPLETOS',detail:'Parte 9 — FINAL',note:'¿Paras o sigues?'}]},{name:'FINISHER MENTAL — TABATA (8 MIN)',exercises:[{name:'Tabata Burpees',detail:'8 rondas: 20 seg ON / 10 seg OFF',note:'Anota cuántos burpees por ronda'},{name:'Plancha hasta el fallo absoluto',detail:'1 serie sin límite',note:'Esta es la prueba de carácter'}]},{name:'VUELTA A LA CALMA (10 MIN)',exercises:[{name:'Caminata 3 min + respiración nasal exclusiva',detail:'3 min',note:''},{name:'Rotación espinal tumbado',detail:'2 × 40 seg c/lado',note:''},{name:'Savasana — relajación total',detail:'5 min',note:'Técnica de recuperación activa de los SEALs'}]}]},
+  {origin:'Green Berets Q Course — Día largo de campo',name:'MARCHA BERET',icon:'🪖',duration:'110 MIN',intensity:'LARGO Y DURO',focus:'RESISTENCIA AERÓBICA · CARGA · FUNCIONAL',briefing:'"De Oppresso Liber." El Q Course exige marchas de 20+ km con 45 kg. El sábado es el día largo.',phases:[{name:'RUCK MARCH — MARCHA CARGADA (45-55 MIN)',exercises:[{name:'Marcha con mochila cargada al máximo',detail:'45-55 min continuos · objetivo 6-8 km',note:'Mínimo 10-15 kg. Camina RÁPIDO (5.5 km/h mínimo)'},{name:'Variante si no puedes salir: escaleras',detail:'Sube y baja escaleras con mochila 45 min',note:'Cada subida suma. Sin ascensor'}]},{name:'FUERZA FUNCIONAL CON MOCHILA (35 MIN)',exercises:[{name:'Good Morning con mochila en hombros',detail:'4 × 15 rep · descanso 60 seg',note:'Bisagra de cadera, espalda recta'},{name:'Flexiones con mochila en la espalda',detail:'3 × 10 rep · descanso 75 seg',note:'Peso extra = mayor activación'},{name:'Step-up a silla con mochila',detail:'4 × 12 c/pierna · descanso 60 seg',note:'Sube controlado, baja lento'},{name:'Overhead Tricep Extension con mochila',detail:'3 × 12 rep · descanso 60 seg',note:'Mochila sobre la cabeza, baja detrás del cuello'},{name:'Remo de mochila a una mano en mesa',detail:'4 × 12 c/lado · descanso 60 seg',note:'Una mano en mesa, rema la mochila al costado'},{name:'Farmer Carry en el lugar (marcha estacionaria)',detail:'3 × 60 seg · descanso 40 seg',note:'Core anti-lateral máximo'}]},{name:'CORE FUNCIONAL (12 MIN)',exercises:[{name:'Turkish Get-Up con mochila liviana',detail:'3 × 5 c/lado · descanso 60 seg',note:'Levanta y baja manteniendo el peso arriba'},{name:'Plank Pull-Through',detail:'3 × 10 c/lado · descanso 40 seg',note:'En plancha, arrastra botella pesada de lado a lado'}]},{name:'ENFRIAMIENTO PROFUNDO (8 MIN)',exercises:[{name:'Caminata sin carga 3 min',detail:'3 min suave',note:''},{name:'Estiramiento cadena posterior completa',detail:'2 × 50 seg',note:''},{name:'Estiramiento de cuello y trapecios',detail:'2 × 30 seg c/lado',note:''},{name:'Box Breathing de cierre',detail:'5 ciclos 4-4-4-4',note:''}]}]},
+];
+
+const MENTAL_TRAINING=[
+  {origin:'Viktor Frankl · Logoterapia · Reflexión de cierre',name:'REVISIÓN SEMANAL',icon:'📿',duration:'45 MIN',intensity:'PROFUNDO',focus:'REFLEXIÓN · PROPÓSITO · DIRECCIÓN',briefing:'El hombre que sabe el POR QUÉ puede soportar cualquier CÓMO.',phases:[{name:'REVISIÓN DE LA SEMANA (15 MIN)',exercises:[{name:'Diario: ¿Qué hice bien esta semana?',detail:'5 min de escritura libre',note:'Sin censura. Todo lo positivo.'},{name:'Diario: ¿Dónde fallé y por qué?',detail:'5 min de escritura honesta',note:'Analiza como un general estudia una batalla perdida'},{name:'Decisión: ¿Qué cambio concreto haré?',detail:'1 acción específica',note:'Solo una. Concreta. Medible.'}]},{name:'MEDITACIÓN DE PROPÓSITO (15 MIN)',exercises:[{name:'¿Quién quiero ser en 5 años?',detail:'Escribe 1 párrafo concreto',note:'Sé específico: negocio, lugar, tipo de hombre...'},{name:'Meditación silenciosa sentado',detail:'10 min sin interrupciones',note:'Espalda recta, ojos cerrados, respira por nariz'}]},{name:'GRATITUD ESTOICA (15 MIN)',exercises:[{name:'Premeditatio Malorum — visualiza lo peor',detail:'5 min de escritura',note:'Los estoicos hacían esto para quitarle poder al miedo'},{name:'Visualización de tu mejor versión',detail:'5 min con ojos cerrados',note:'Imagina exactamente cómo actúa, habla y se comporta'},{name:'Lee una cita estoica y reflexiona',detail:'5 min',note:'"Primero di qué clase de hombre quieres ser..." — Epicteto'}]}]},
+  {origin:'MI6 · SAS SERE · Estoicismo de Marco Aurelio',name:'CONTROL BAJO FUEGO',icon:'🎯',duration:'50 MIN',intensity:'INTENSO',focus:'CONTROL EMOCIONAL · TOLERANCIA AL ESTRÉS · FOCO',briefing:'No puedes controlar lo externo, solo tu respuesta. Esto lo entrenarás hoy.',phases:[{name:'COLD EXPOSURE (10 MIN)',exercises:[{name:'Ducha fría progresiva',detail:'30 seg tibio → 2 min frío → 30 seg helado',note:'Activa el nervio vago y entrena tolerancia al estrés'},{name:'Respiración de Wim Hof',detail:'3 rondas completas',note:'30 respiraciones rápidas → exhala y retén → inhala 15 seg'}]},{name:'MEDITACIÓN DE COMBATE (20 MIN)',exercises:[{name:'Meditación de 10 min con enfoque en la respiración',detail:'10 min sentado, espalda recta',note:'Observa pensamientos negativos como nubes que pasan'},{name:'Escribe: ¿Qué está en mi control hoy y qué NO?',detail:'5 min de escritura',note:'EN CONTROL: acciones, palabras, esfuerzo'},{name:'Lee: Meditaciones de Marco Aurelio — 1 pasaje',detail:'5 min de lectura profunda',note:'Lee un párrafo, cierra el libro y piensa 2 min'}]},{name:'ENTRENAMIENTO DE FOCO (20 MIN)',exercises:[{name:'Sesión de trabajo en máximo foco',detail:'20 min cronometrados — timer Pomodoro',note:'Teléfono boca abajo. Una sola tarea. Tunnel mode.'}]}]},
+  {origin:'Espartanos · David Goggins · Viktor Frankl',name:'CALLUS THE MIND',icon:'🔥',duration:'45 MIN',intensity:'BRUTAL MENTAL',focus:'DUREZA MENTAL · ANTI-QUEJA · DISCIPLINA',briefing:'"Quejarse es publicidad gratuita para tus debilidades." — David Goggins.',phases:[{name:'PROTOCOLO ANTI-QUEJA (15 MIN)',exercises:[{name:'Lista de 10 cosas que NO te gustan de tu vida',detail:'5 min de escritura',note:'Esta es tu lista de enemigos internos'},{name:'Por cada una: "¿Qué ACCIÓN puedo tomar hoy?"',detail:'5 min de escritura',note:'Solo soluciones. Si no depende de ti, suéltalo.'},{name:'Comprométete en voz alta con 1 acción',detail:'Dilo en voz alta solo',note:'Decirlo activa el compromiso a nivel neurológico'}]},{name:'GOGGINS ACCOUNTABILITY MIRROR (15 MIN)',exercises:[{name:'Párate frente al espejo y di tus metas en voz alta',detail:'5 min frente al espejo',note:'Sin vergüenza. Di quién quieres ser.'},{name:'Escribe tu "cookie jar" — victorias pasadas',detail:'5 min de escritura',note:'Cuando estés por rendirte, abres el tarro y recuerdas'},{name:'Lee la lista en voz alta',detail:'5 min',note:'Siente el peso de lo que ya eres capaz de superar'}]},{name:'EXPOSICIÓN AL RECHAZO VOLUNTARIO (15 MIN)',exercises:[{name:'Escribe algo que evitas por miedo al juicio',detail:'3 min',note:'Una conversación difícil, un cambio que temes'},{name:'Visualización de hacerlo y sobrevivir',detail:'7 min con ojos cerrados',note:'Cada visualización es un ensayo para el cerebro'},{name:'Compromiso: fecha y hora específica',detail:'Escrita',note:'Sin fecha, no existe.'}]}]},
+  {origin:'SAS Psychological Resilience · Epicteto · Séneca',name:'RESISTENCIA PSÍQUICA',icon:'🧊',duration:'50 MIN',intensity:'PROFUNDO',focus:'RESILIENCIA · TOLERANCIA AL DOLOR · GESTIÓN DEL MIEDO',briefing:'"El dolor es temporal, la rendición es permanente." — SAS',phases:[{name:'PROTOCOLO SERE MENTAL (20 MIN)',exercises:[{name:'Identificación del miedo dominante actual',detail:'5 min de escritura brutal',note:'Nombrarlo le quita poder. Lo que no nombras te controla.'},{name:'Deconstrucción racional del miedo',detail:'5 min de escritura',note:'¿Es probable? ¿Es lo peor? ¿Sobrevivirías?'},{name:'Respiración 4-7-8',detail:'5 ciclos completos',note:'Inhala 4 seg · retén 7 seg · exhala 8 seg'},{name:'Visualización: soportar lo peor y ganar',detail:'5 min con ojos cerrados',note:'Esta imagen es tu ancla de resiliencia'}]},{name:'DOLOR VOLUNTARIO — INOCULATION (15 MIN)',exercises:[{name:'Wall Sit — posición del jinete',detail:'3 series hasta el fallo · descanso 60 seg',note:'Muslos paralelos al suelo. El SAS la usa para calibrar la mente'},{name:'Postura firme de pie (atención militar)',detail:'10 min quieto, sin moverse',note:'Negarle el alivio al cerebro es entrenamiento de control'}]},{name:'LECTURA ESTOICA DE COMBATE (15 MIN)',exercises:[{name:'Lee: Cartas a Lucilio de Séneca — 1 carta',detail:'10 min de lectura lenta',note:'Carta 7: "Retírate dentro de ti mismo..."'},{name:'Escribe: ¿Qué principio aplicarás hoy?',detail:'5 min',note:'Un principio. Concreto. Aplicado a tu vida real.'}]}]},
+  {origin:'MI6 IONEC Training · Psicología cognitiva · Jocko Willink',name:'CLARIDAD DE COMBATE',icon:'🔭',duration:'45 MIN',intensity:'TÉCNICO',focus:'TOMA DE DECISIONES · FOCO · LIDERAZGO PROPIO',briefing:'"La disciplina es libertad." — Jocko Willink.',phases:[{name:'LIMPIEZA MENTAL — INBOX CERO (15 MIN)',exercises:[{name:'Brain dump total — todo lo que tienes en la cabeza',detail:'5 min de escritura',note:'Tareas, preocupaciones, ideas, deudas, planes. Todo.'},{name:'Categoriza: HACER · DELEGAR · ELIMINAR · ARCHIVAR',detail:'5 min',note:'HACER: acción concreta tuya.'},{name:'Selecciona las 3 prioridades del día',detail:'5 min',note:'Solo 3. La claridad es el objetivo.'}]},{name:'TÉCNICA 40% — ENTRENA LA DECISIÓN (20 MIN)',exercises:[{name:'Meditación en problema actual sin resolver',detail:'10 min',note:'Al 40% el cerebro dice "ya no puedo". Ahí empieza lo real.'},{name:'Toma una decisión que hayas postergado',detail:'5 min de escritura',note:'La parálisis por análisis mata más misiones que las malas decisiones'},{name:'Define tu MIT — Most Important Task',detail:'5 min',note:'Una tarea. Ejecutada. No 20 a medias.'}]},{name:'PROTOCOLO DE LIDERAZGO PROPIO (10 MIN)',exercises:[{name:'Reflexión: Extreme Ownership — 1 principio',detail:'5 min',note:'¿En qué área eres el mal líder de ti mismo?'},{name:'Escribe: ¿Qué órdenes me doy a mí mismo hoy?',detail:'5 min',note:'"Haré 20 min de lectura antes de las 8am" — eso es una orden'}]}]},
+  {origin:'Estoicismo Romano · Marcus Aurelius · Epicteto',name:'FILOSOFÍA DE ACERO',icon:'⚖️',duration:'55 MIN',intensity:'PROFUNDO',focus:'VIRTUD · CARÁCTER · PROPÓSITO DE LARGO PLAZO',briefing:'"Calibra tu mente." — Marco Aurelio. El viernes construyes el carácter de fondo.',phases:[{name:'MEDITACIÓN MATUTINA ESTOICA (20 MIN)',exercises:[{name:'Memento Mori — Recuerda que eres mortal',detail:'5 min de meditación',note:'¿Cómo pasarías el día si fuera el último?'},{name:'¿Si hoy fuera el último día, haría lo planeado?',detail:'5 min',note:'Si la respuesta es no muchos días, algo debe cambiar'},{name:'Meditación silenciosa con foco en la virtud del día',detail:'10 min',note:'Coraje · Templanza · Justicia · Sabiduría'}]},{name:'LECTURA FILOSÓFICA PROFUNDA (20 MIN)',exercises:[{name:'Lee: Meditaciones de Marco Aurelio — Libro V o VI',detail:'15 min de lectura lenta',note:'Escribía esto para sí mismo, no para publicar.'},{name:'Escribe tu reflexión personal',detail:'5 min',note:'¿Qué línea te golpeó? ¿Qué dice de tu vida?'}]},{name:'CONSTRUCCIÓN DE CARÁCTER (15 MIN)',exercises:[{name:'Define tus 3 valores más importantes como hombre',detail:'5 min',note:'No los que crees que deberían ser. Los que SON.'},{name:'Evalúa tu semana contra esos valores',detail:'5 min',note:'¿Dónde traicionaste uno? Examen de conciencia estoico.'},{name:'Comprométete: 1 acción alineada a esos valores',detail:'5 min',note:'Concreta. Específica. La haría el hombre que quieres ser.'}]}]},
+  {origin:'SEAL Team Mental Toughness · Logoterapia · Ryan Holiday',name:'OBSTÁCULO ES EL CAMINO',icon:'🌊',duration:'50 MIN',intensity:'INTEGRADOR',focus:'ADVERSIDAD COMO COMBUSTIBLE · GRATITUD BÉLICA · RESUMEN',briefing:'"El obstáculo en el camino se convierte en el camino." — Marco Aurelio.',phases:[{name:'DIARIO DE ADVERSIDAD (20 MIN)',exercises:[{name:'Escribe el obstáculo más grande de la semana',detail:'5 min',note:'Con detalles. Sin dramatizar ni minimizar.'},{name:'¿Qué te enseñó ese obstáculo?',detail:'5 min',note:'After action review: ¿qué aprendemos? No: ¿a quién culpamos?'},{name:'¿Cómo usarás ese aprendizaje la próxima semana?',detail:'5 min',note:'Convertir cada derrota en información.'},{name:'5 cosas concretas por las que estás agradecido',detail:'5 min',note:'Específicas: "entrené 4 de 6 días", no "mi salud"'}]},{name:'MEDITACIÓN DE INTEGRACIÓN (20 MIN)',exercises:[{name:'Visualización de la próxima semana perfecta',detail:'10 min con ojos cerrados',note:'Día por día. Cómo te levantas, entrenas, trabajas.'},{name:'Respiración de coherencia cardíaca (5-5)',detail:'10 min',note:'Inhala 5 seg · exhala 5 seg. Continuo. Sin pausa.'}]},{name:'PLANIFICACIÓN DE LA PRÓXIMA SEMANA (10 MIN)',exercises:[{name:'3 objetivos principales de la próxima semana',detail:'5 min',note:'Solo 3. Si los logras, la semana fue exitosa.'},{name:'Define cuándo harás entrenamiento físico y mental',detail:'5 min',note:'Hora específica. En el calendario. Lo que no se agenda no existe.'}]}]},
+];
+
+const DAILY_QUOTES=[
+  {text:'Lo que nos perturba no son las cosas sino los juicios sobre las cosas.',author:'Epicteto'},
+  {text:'El primer y más sabio de los hombres fue quien dijo: en todas las cosas, conoce el momento oportuno.',author:'Hesíodo'},
+  {text:'No sufras por imaginación. Sufre solo lo que el presente exige.',author:'Séneca'},
+  {text:'Pierde tus ansiedades. Deja de ser arrastrado. La mente es la que se confunde.',author:'Marco Aurelio'},
+  {text:'La disciplina es la base de toda libertad real.',author:'Jocko Willink'},
+  {text:'El único día fácil fue ayer.',author:'Navy SEALs'},
+  {text:'Quien sabe el por qué puede soportar cualquier cómo.',author:'Viktor Frankl'},
+];
+
+// BADGES
+const BADGES=[
+  {id:'first_habit',  emoji:'🌱',name:'Primer Paso',    desc:'Completa 1 hábito',          check:()=>totalHabitsDone()>=1},
+  {id:'perfect_day',  emoji:'⚡',name:'Día Perfecto',   desc:'10/10 hábitos en un día',    check:()=>hasPerfectDay()},
+  {id:'week_streak',  emoji:'🔥',name:'Semana de Fuego',desc:'7 días con al menos 1 hábito',check:()=>currentStreak()>=7},
+  {id:'month_streak', emoji:'🌕',name:'Guerrero Lunar', desc:'30 días de racha',            check:()=>currentStreak()>=30},
+  {id:'first_wod',    emoji:'💪',name:'Primera Batalla', desc:'Completa 1 workout',          check:()=>hasCompletedAnyWod()},
+  {id:'all_habits_week',emoji:'🏅',name:'Semana Saiyan',desc:'50%+ en hábitos esta semana', check:()=>weekHabitAvg()>=50},
+  {id:'super_saiyan', emoji:'⚡',name:'Super Saiyan',   desc:'Alcanza nivel Super Saiyan',  check:()=>{const tc=todayCount();return Math.round((tc/HABITS.length)*100)>=40;}},
+  {id:'ultra',        emoji:'✨',name:'Ultra Instinto',  desc:'10/10 hábitos completados',   check:()=>Math.round((todayCount()/HABITS.length)*100)>=100},
+  {id:'first_journal',emoji:'📓',name:'Escribo, Luego Existo',desc:'Escribe en el diario mental',check:()=>hasAnyJournal()},
+];
+
+// ══════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════
+let today=new Date();
+let viewYear=today.getFullYear(),viewMonth=today.getMonth();
+let activeWorkoutDay=today.getDay(),activeMentalDay=today.getDay();
+
+// ══════════════════════════════════════════════
+// DARK MODE
+// ══════════════════════════════════════════════
+function toggleDark(){document.body.classList.toggle('dark');localStorage.setItem('saiyan_dark',document.body.classList.contains('dark')?'1':'0');}
+if(localStorage.getItem('saiyan_dark')==='1')document.body.classList.add('dark');
+
+// ══════════════════════════════════════════════
+// PAGE SWITCH + SWIPE
+// ══════════════════════════════════════════════
+const PAGES=['habits','workout','mental','logros'];
+let currentPageIdx=0;
+let touchStartX=0,touchStartY=0;
+
+document.addEventListener('touchstart',e=>{touchStartX=e.touches[0].clientX;touchStartY=e.touches[0].clientY;},{passive:true});
+document.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-touchStartX;
+  const dy=e.changedTouches[0].clientY-touchStartY;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){
+    if(dx<0&&currentPageIdx<PAGES.length-1){switchPage(PAGES[currentPageIdx+1]);}
+    else if(dx>0&&currentPageIdx>0){switchPage(PAGES[currentPageIdx-1]);}
+  }
+},{passive:true});
+
+function switchPage(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  currentPageIdx=PAGES.indexOf(page);
+  const tabs=document.querySelectorAll('.nav-tab');
+  tabs[currentPageIdx].classList.add('active');
+  if(page==='habits') render();
+  if(page==='workout') renderWorkout();
+  if(page==='mental') renderMental();
+  if(page==='logros') renderLogros();
+}
+
+// ══════════════════════════════════════════════
+// HABITS — storage
+// ══════════════════════════════════════════════
+function dateKey(y,m,d){return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;}
+function sKey(habitId,y,m){return `saiyan_${habitId}_${y}_${m}`;}
+function getDays(habitId,y,m){const r=localStorage.getItem(sKey(habitId,y,m));return r?JSON.parse(r):[];}
+function toggleDay(habitId,y,m,day){let d=getDays(habitId,y,m);const i=d.indexOf(day);i>=0?d.splice(i,1):d.push(day);localStorage.setItem(sKey(habitId,y,m),JSON.stringify(d));}
+function isDone(habitId,y,m,day){return getDays(habitId,y,m).includes(day);}
+function todayCount(){const d=today.getDate(),m=today.getMonth(),y=today.getFullYear();return HABITS.filter(h=>isDone(h.id,y,m,d)).length;}
+function monthPct(y,m){const dim=new Date(y,m+1,0).getDate();let done=0;HABITS.forEach(h=>{done+=getDays(h.id,y,m).length;});return Math.round((done/(HABITS.length*dim))*100);}
+function currentStreak(){let s=0,d=new Date(today);while(true){const y=d.getFullYear(),m=d.getMonth(),dd=d.getDate();if(HABITS.filter(h=>isDone(h.id,y,m,dd)).length===0)break;s++;d.setDate(d.getDate()-1);}return s;}
+function habitStreak(id){let s=0,d=new Date(today);while(true){const y=d.getFullYear(),m=d.getMonth(),dd=d.getDate();if(!isDone(id,y,m,dd))break;s++;d.setDate(d.getDate()-1);}return s;}
+function totalHabitsDone(){let t=0;HABITS.forEach(h=>{for(let m=0;m<12;m++)t+=getDays(h.id,today.getFullYear(),m).length;});return t;}
+function hasPerfectDay(){for(let d=1;d<=today.getDate();d++){if(HABITS.filter(h=>isDone(h.id,today.getFullYear(),today.getMonth(),d)).length===HABITS.length)return true;}return false;}
+function weekHabitAvg(){let total=0,days=0;const mon=new Date(today);const dow=mon.getDay();mon.setDate(mon.getDate()-(dow===0?6:dow-1));for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);if(d>today)break;const y=d.getFullYear(),m=d.getMonth(),dd=d.getDate();const cnt=HABITS.filter(h=>isDone(h.id,y,m,dd)).length;total+=Math.round((cnt/HABITS.length)*100);days++;}return days?Math.round(total/days):0;}
+function hasCompletedAnyWod(){for(let k in localStorage){if(k.startsWith('wod_date_'))return true;}return false;}
+function hasAnyJournal(){for(let k in localStorage){if(k.startsWith('journal_'))return true;}return false;}
+function getPower(pct){let l=POWER_LEVELS[0];for(const p of POWER_LEVELS){if(pct>=p.min)l=p;}return l;}
+
+// ══════════════════════════════════════════════
+// CONFETTI + KI FLASH
+// ══════════════════════════════════════════════
+function fireConfetti(){
+  const colors=['#C9A84C','#E8C96A','#4CAF50','#4A9ECC','#fff'];
+  for(let i=0;i<28;i++){
+    const el=document.createElement('div');
+    el.className='confetti-piece';
+    el.style.cssText=`left:${Math.random()*100}vw;top:0;background:${colors[Math.floor(Math.random()*colors.length)]};animation-delay:${Math.random()*0.4}s;animation-duration:${1+Math.random()*0.8}s;transform:rotate(${Math.random()*360}deg);`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),2500);
+  }
+}
+function kiFlash(){const f=document.getElementById('kiFlash');f.style.display='block';setTimeout(()=>f.style.display='none',500);}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+
+// ══════════════════════════════════════════════
+// HEATMAP
+// ══════════════════════════════════════════════
+function renderHeatmap(){
+  const grid=document.getElementById('heatmapGrid');
+  const days=90;
+  const start=new Date(today);
+  start.setDate(today.getDate()-days+1);
+  // Build columns by week
+  const cols={};
+  for(let i=0;i<days;i++){
+    const d=new Date(start);d.setDate(start.getDate()+i);
+    const wk=getWeekKey(d);
+    if(!cols[wk])cols[wk]=[];
+    const y=d.getFullYear(),m=d.getMonth(),dd=d.getDate();
+    const cnt=HABITS.filter(h=>isDone(h.id,y,m,dd)).length;
+    const pct=Math.round((cnt/HABITS.length)*100);
+    let cls='heatmap-cell';
+    if(pct===0)cls+='';
+    else if(pct<25)cls+=' h1';
+    else if(pct<50)cls+=' h2';
+    else if(pct<100)cls+=' h3';
+    else cls+=' h4';
+    cols[wk].push({cls,d});
+  }
+  let html='';
+  Object.values(cols).forEach(col=>{
+    html+='<div class="heatmap-col">';
+    col.forEach(c=>html+=`<div class="${c.cls}" title="${c.d.toLocaleDateString('es')}"></div>`);
+    html+='</div>';
+  });
+  grid.innerHTML=html;
+}
+function getWeekKey(d){const t=new Date(d);t.setDate(d.getDate()-(d.getDay()||7)+1);return t.toISOString().slice(0,10);}
+
+// ══════════════════════════════════════════════
+// HABITS RENDER
+// ══════════════════════════════════════════════
+function updatePower(){
+  const tc=todayCount(),pct=Math.round((tc/HABITS.length)*100),lvl=getPower(pct);
+  document.getElementById('gokuEmoji').textContent=lvl.emoji;
+  document.getElementById('powerForm').textContent=lvl.label;
+  document.getElementById('powerPct').textContent=pct+'%';
+  document.getElementById('powerBar').style.width=pct+'%';
+  document.getElementById('statToday').textContent=tc;
+  document.getElementById('statMonth').textContent=monthPct(viewYear,viewMonth)+'%';
+  document.getElementById('statStreak').textContent=currentStreak()+'🔥';
+  document.getElementById('statTotal').textContent=totalHabitsDone();
+}
+function updateMonthLabel(){document.getElementById('monthLabel').textContent=MONTHS_ES[viewMonth]+' '+viewYear;}
+
+function renderWeek(){
+  const wrap=document.getElementById('weekDays');
+  const mon=new Date(today);const dow=mon.getDay();mon.setDate(mon.getDate()-(dow===0?6:dow-1));
+  let html='';
+  for(let i=0;i<7;i++){
+    const d=new Date(mon);d.setDate(mon.getDate()+i);
+    const y=d.getFullYear(),m=d.getMonth(),day=d.getDate();
+    const count=HABITS.filter(h=>isDone(h.id,y,m,day)).length;
+    const pct=Math.round((count/HABITS.length)*100);
+    const isT=d.toDateString()===today.toDateString(),isFut=d>today;
+    html+=`<div class="week-day"><div class="week-day-label" style="color:${isT?'var(--gold)':''}">${DAYS_ES[d.getDay()]}</div><div class="week-day-bar-wrap"><div class="week-day-bar" style="height:${isFut?0:pct}%"></div></div><div class="week-day-pct">${isFut?'-':pct+'%'}</div></div>`;
+  }
+  wrap.innerHTML=html;
+}
+
+function renderHabits(){
+  const list=document.getElementById('habitsList');
+  const tD=today.getDate(),tM=today.getMonth(),tY=today.getFullYear();
+  const isVT=(viewYear===tY&&viewMonth===tM);
+  const dim=new Date(viewYear,viewMonth+1,0).getDate();
+  let html='';
+  HABITS.forEach(habit=>{
+    const doneDays=getDays(habit.id,viewYear,viewMonth);
+    const streak=habitStreak(habit.id);
+    const tdone=isVT&&isDone(habit.id,tY,tM,tD);
+    const fdow=new Date(viewYear,viewMonth,1).getDay();
+    let calHtml='<div class="cal-grid">';
+    DAYS_ES.forEach(dl=>{calHtml+=`<div class="cal-day-label">${dl}</div>`;});
+    for(let e=0;e<fdow;e++)calHtml+=`<div class="cal-day empty"></div>`;
+    for(let d=1;d<=dim;d++){
+      const td=new Date(viewYear,viewMonth,d);
+      const isT=isVT&&d===tD,isFut=td>today,done=doneDays.includes(d);
+      const cls=['cal-day',done?'done':'',isT?'today':'',isFut?'future':''].filter(Boolean).join(' ');
+      calHtml+=`<div class="${cls}" onclick="handleDayClick('${habit.id}',${d},${isFut})">${d}</div>`;
+    }
+    calHtml+='</div>';
+    html+=`<div class="habit-card ${tdone?'done-today':''}" id="card-${habit.id}">
+      <div class="habit-header" onclick="toggleCalendar('${habit.id}')">
+        <div class="habit-icon">${habit.icon}</div>
+        <div class="habit-name">${habit.name}</div>
+        <div class="habit-streak">${streak>0?streak+'🔥':doneDays.length+'/'+dim}</div>
+        ${isVT?`<button class="today-check ${tdone?'checked':''}" onclick="checkToday(event,'${habit.id}')">${tdone?'✓':''}</button>`:''}
+      </div>
+      <div class="habit-calendar" id="cal-${habit.id}">${calHtml}</div>
+    </div>`;
+  });
+  list.innerHTML=html;
+}
+
+function handleDayClick(id,day,isFut){if(isFut)return;toggleDay(id,viewYear,viewMonth,day);render();}
+function checkToday(e,id){
+  e.stopPropagation();
+  const wasUnchecked=!isDone(id,today.getFullYear(),today.getMonth(),today.getDate());
+  toggleDay(id,today.getFullYear(),today.getMonth(),today.getDate());
+  render();
+  if(wasUnchecked){
+    kiFlash();
+    const tc=todayCount();
+    if(tc===HABITS.length){fireConfetti();showToast('⚡ ULTRA INSTINTO — ¡DÍA PERFECTO!');}
+    else showToast('✅ +1 — Sigue así, guerrero');
+  }
+  checkBadges();
+}
+function toggleCalendar(id){document.getElementById('cal-'+id).classList.toggle('open');}
+function changeMonth(dir){viewMonth+=dir;if(viewMonth<0){viewMonth=11;viewYear--;}if(viewMonth>11){viewMonth=0;viewYear++;}updateMonthLabel();renderHabits();updatePower();}
+function render(){updateMonthLabel();renderWeek();renderHabits();updatePower();renderHeatmap();}
+
+// ══════════════════════════════════════════════
+// HABIT EDITOR
+// ══════════════════════════════════════════════
+function openHabitEditor(){
+  const list=document.getElementById('habitEditList');
+  let html='';
+  HABITS.forEach((h,i)=>{
+    html+=`<div class="habit-edit-row"><div class="habit-edit-icon">${h.icon}</div><div class="habit-edit-name">${h.name}</div><button class="habit-edit-del" onclick="deleteHabit(${i})">🗑</button></div>`;
+  });
+  list.innerHTML=html;
+  document.getElementById('habitEditorModal').classList.add('open');
+}
+function deleteHabit(i){HABITS.splice(i,1);saveHabits(HABITS);openHabitEditor();render();}
+function addHabit(){
+  const icon=document.getElementById('newHabitIcon').value.trim()||'⭐';
+  const name=document.getElementById('newHabitName').value.trim();
+  if(!name)return;
+  const id='habit_'+Date.now();
+  HABITS.push({id,name,icon});
+  saveHabits(HABITS);
+  document.getElementById('newHabitIcon').value='';
+  document.getElementById('newHabitName').value='';
+  openHabitEditor();render();
+}
+function closeHabitEditor(){document.getElementById('habitEditorModal').classList.remove('open');}
+
+// ══════════════════════════════════════════════
+// WORKOUT
+// ══════════════════════════════════════════════
+function wKey(dayIdx,p,e){return `wod_${dayIdx}_${p}_${e}`;}
+function isWDone(dayIdx,p,e){return localStorage.getItem(wKey(dayIdx,p,e))==='1';}
+function toggleW(dayIdx,p,e){
+  const k=wKey(dayIdx,p,e);
+  localStorage.getItem(k)==='1'?localStorage.removeItem(k):localStorage.setItem(k,'1');
+  renderWorkout();
+  checkBadges();
+}
+
+function saveRecord(exerciseName,value){
+  if(!value.trim())return;
+  const key=`record_${exerciseName}`;
+  const existing=JSON.parse(localStorage.getItem(key)||'[]');
+  existing.unshift({value,date:new Date().toLocaleDateString('es')});
+  if(existing.length>10)existing.pop();
+  localStorage.setItem(key,JSON.stringify(existing));
+  showToast('🏅 Récord guardado: '+value);
+  renderWorkout();
+}
+function getRecord(exerciseName){
+  const key=`record_${exerciseName}`;
+  const r=JSON.parse(localStorage.getItem(key)||'[]');
+  return r.length?r[0]:null;
+}
+
+function renderWorkout(){
+  const dayNames=['DOM','LUN','MAR','MIÉ','JUE','VIE','SÁB'];
+  const dayThemes=['Descanso','Superior','Piernas','Total','Cardio','MetCon','Marcha'];
+  let selHtml='';
+  for(let i=0;i<7;i++){
+    // check if this day-index has any done exercises
+    const wod=WORKOUTS[i];let hasDone=false;
+    if(!wod.rest&&wod.phases){wod.phases.forEach((ph,pi)=>ph.exercises.forEach((_,ei)=>{if(isWDone(i,pi,ei))hasDone=true;}));}
+    selHtml+=`<div class="day-pill ${i===activeWorkoutDay?'active':''}" onclick="selectWDay(${i})">${dayNames[i]}<span class="day-pill-sub">${dayThemes[i]}</span>${hasDone?'<span class="day-pill-done"></span>':''}</div>`;
+  }
+  document.getElementById('workoutDaySelector').innerHTML=selHtml;
+
+  const content=document.getElementById('workoutContent');
+  const wod=WORKOUTS[activeWorkoutDay];
+
+  if(wod.rest){
+    content.innerHTML=`<div class="rest-card"><div class="rest-emoji">🛌</div><div class="rest-title">DÍA DE RECUPERACIÓN ACTIVA</div><div class="rest-text">El descanso es parte del entrenamiento. Hoy tu cuerpo construye músculo y repara tejido.</div><div class="rest-protocols"><div class="rest-protocol-title">🎯 Protocolo de Recuperación Anfibio</div><div class="rest-item">🚶 Caminata 40 min a ritmo suave (zona 1 cardíaca)</div><div class="rest-item">🧘 Movilidad y estiramiento: 20 min</div><div class="rest-item">❄️ Ducha de contraste: 2 min frío / 1 min caliente × 3 rondas</div><div class="rest-item">💤 Dormir 8-9 horas. Pantallas apagadas 1 hora antes</div><div class="rest-item">🥩 Proteína: 2g por kg de peso corporal mínimo</div></div></div>`;
+    return;
+  }
+
+  let totalEx=0,doneEx=0;
+  wod.phases.forEach((ph,pi)=>{ph.exercises.forEach((_,ei)=>{totalEx++;if(isWDone(activeWorkoutDay,pi,ei))doneEx++;});});
+  const pct=totalEx>0?Math.round((doneEx/totalEx)*100):0;
+  const allDone=doneEx===totalEx;
+
+  let phasesHtml='';
+  wod.phases.forEach((ph,pi)=>{
+    let exHtml='';
+    ph.exercises.forEach((ex,ei)=>{
+      const done=isWDone(activeWorkoutDay,pi,ei);
+      const hasGif=EXERCISE_GIFS[ex.name];
+      const rec=getRecord(ex.name);
+      exHtml+=`<div class="exercise-row">
+        <div class="ex-main">
+          <div class="ex-check ${done?'done':''}" onclick="toggleW(${activeWorkoutDay},${pi},${ei})">${done?'✓':''}</div>
+          <div class="ex-info">
+            <div class="ex-name" style="${done?'text-decoration:line-through;opacity:0.5':''}">${ex.name}</div>
+            <div class="ex-detail">${ex.detail}</div>
+            ${ex.note?`<div class="ex-note">${ex.note}</div>`:''}
+            <div class="ex-record-row">
+              <input class="ex-record-input" id="rec_${pi}_${ei}" placeholder="Anota tu resultado (ej: 25 reps, 1:45min)">
+              <button class="ex-record-save" onclick="saveRecord('${ex.name.replace(/'/g,"\\'")}',document.getElementById('rec_${pi}_${ei}').value)">💾</button>
+            </div>
+            ${rec?`<div class="ex-record-best">🏅 Mejor: ${rec.value} — ${rec.date}</div>`:''}
+          </div>
+          ${hasGif?`<button class="ex-gif-btn" onclick="showGif('${ex.name.replace(/'/g,"\\'")}')">▶ VER</button>`:''}
+        </div>
+      </div>`;
+    });
+    phasesHtml+=`<div class="phase-title">${ph.name}</div>${exHtml}`;
+  });
+
+  if(allDone){
+    localStorage.setItem(`wod_date_${today.toISOString().slice(0,10)}_${activeWorkoutDay}`,'1');
+    fireConfetti();
+  }
+
+  content.innerHTML=`<div class="wod-card">
+    <div class="wod-banner"><div class="wod-icon">${wod.icon}</div><div class="wod-info"><div class="wod-origin">${wod.origin}</div><div class="wod-name">${wod.name}</div><div class="wod-meta"><span class="wod-tag">⏱ ${wod.duration}</span><span class="wod-tag">🔥 ${wod.intensity}</span><span class="wod-tag">💪 ${wod.focus}</span></div></div></div>
+    <div class="wod-body"><div class="wod-briefing">${wod.briefing}</div>${phasesHtml}</div>
+    <div class="wod-progress-wrap"><div class="wod-progress-info"><div class="wod-progress-label">PROGRESO</div><div class="wod-progress-pct">${doneEx}/${totalEx} — ${pct}%</div></div><div class="wod-bar-bg"><div class="wod-bar-fill" style="width:${pct}%"></div></div></div>
+    <div class="wod-done-stamp ${allDone?'show':''}">✅ MISIÓN COMPLETADA — SEMPER FI 🔱</div>
+  </div>`;
+}
+function selectWDay(d){activeWorkoutDay=d;renderWorkout();}
+
+// GIF modal
+function showGif(name){
+  const url=EXERCISE_GIFS[name];
+  if(!url)return;
+  document.getElementById('gifModalTitle').textContent=name;
+  document.getElementById('gifModalImg').src=url;
+  document.getElementById('gifModalCaption').textContent='Observa la técnica correcta. Calidad sobre cantidad.';
+  document.getElementById('gifModal').classList.add('open');
+}
+function closeGifModal(){document.getElementById('gifModal').classList.remove('open');}
+
+// ══════════════════════════════════════════════
+// TIMER
+// ══════════════════════════════════════════════
+let timerTotal=30,timerRemaining=30,timerRunning=false,timerInterval=null;
+
+function toggleTimerPanel(){document.getElementById('timerPanel').classList.toggle('open');}
+function setTimer(s){timerTotal=s;timerRemaining=s;timerRunning=false;clearInterval(timerInterval);updateTimerDisplay();}
+function setTimerCustom(){
+  const m=parseInt(document.getElementById('timerMinInput').value)||0;
+  const s=parseInt(document.getElementById('timerSecInput').value)||0;
+  setTimer(m*60+s);
+}
+function timerStartStop(){
+  if(timerRunning){clearInterval(timerInterval);timerRunning=false;document.getElementById('timerStartBtn').textContent='▶ INICIAR';}
+  else{
+    if(timerRemaining<=0){timerRemaining=timerTotal;}
+    timerRunning=true;
+    document.getElementById('timerStartBtn').textContent='⏸ PAUSA';
+    timerInterval=setInterval(()=>{
+      timerRemaining--;
+      updateTimerDisplay();
+      if(timerRemaining<=0){
+        clearInterval(timerInterval);timerRunning=false;
+        document.getElementById('timerStartBtn').textContent='▶ INICIAR';
+        timerBeep();showToast('⏱ ¡TIEMPO! Siguiente serie.');
+      }
+    },1000);
+  }
+}
+function timerReset(){clearInterval(timerInterval);timerRunning=false;timerRemaining=timerTotal;updateTimerDisplay();document.getElementById('timerStartBtn').textContent='▶ INICIAR';}
+function updateTimerDisplay(){
+  const m=Math.floor(timerRemaining/60),s=timerRemaining%60;
+  const str=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  document.getElementById('timerDisplay').textContent=str;
+  document.getElementById('timerBig').textContent=str;
+  const pct=timerTotal>0?(timerRemaining/timerTotal*100):100;
+  document.getElementById('timerProgressFill').style.width=pct+'%';
+}
+function timerBeep(){
+  try{const ctx=new(window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator();const g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.setValueAtTime(0.3,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.5);o.start(ctx.currentTime);o.stop(ctx.currentTime+0.5);}catch(e){}
+}
+
+// ══════════════════════════════════════════════
+// MENTAL
+// ══════════════════════════════════════════════
+function mKey(d,p,e){return `mental_${d}_${p}_${e}`;}
+function isMDone(d,p,e){return localStorage.getItem(mKey(d,p,e))==='1';}
+function toggleM(d,p,e){const k=mKey(d,p,e);localStorage.getItem(k)==='1'?localStorage.removeItem(k):localStorage.setItem(k,'1');renderMental();checkBadges();}
+
+function saveJournal(day){
+  const txt=document.getElementById('journalText_'+day).value;
+  const key=`journal_${day}_${today.toISOString().slice(0,10)}`;
+  localStorage.setItem(key,txt);
+  const note=document.getElementById('journalSavedNote_'+day);
+  note.style.display='inline';setTimeout(()=>note.style.display='none',2000);
+  showToast('📓 Diario guardado');
+  checkBadges();
+}
+function loadJournal(day){
+  const key=`journal_${day}_${today.toISOString().slice(0,10)}`;
+  return localStorage.getItem(key)||'';
+}
+
+function renderMental(){
+  const dayNames=['DOM','LUN','MAR','MIÉ','JUE','VIE','SÁB'];
+  const dayThemes=['Reflexión','Control','Dureza','Resiliencia','Claridad','Filosofía','Integrar'];
+  let selHtml='';
+  for(let i=0;i<7;i++){
+    selHtml+=`<div class="mental-pill ${i===activeMentalDay?'active':''}" onclick="selectMDay(${i})">${dayNames[i]}<span class="mental-pill-sub">${dayThemes[i]}</span></div>`;
+  }
+  document.getElementById('mentalDaySelector').innerHTML=selHtml;
+
+  const content=document.getElementById('mentalContent');
+  const mt=MENTAL_TRAINING[activeMentalDay];
+  const q=DAILY_QUOTES[activeMentalDay];
+
+  let totalEx=0,doneEx=0;
+  mt.phases.forEach((ph,pi)=>{ph.exercises.forEach((_,ei)=>{totalEx++;if(isMDone(activeMentalDay,pi,ei))doneEx++;});});
+  const pct=totalEx>0?Math.round((doneEx/totalEx)*100):0;
+  const allDone=doneEx===totalEx;
+
+  let phasesHtml='';
+  mt.phases.forEach((ph,pi)=>{
+    let exHtml='';
+    ph.exercises.forEach((ex,ei)=>{
+      const done=isMDone(activeMentalDay,pi,ei);
+      exHtml+=`<div class="mental-ex-row">
+        <div class="mental-ex-check ${done?'done':''}" onclick="toggleM(${activeMentalDay},${pi},${ei})">${done?'✓':''}</div>
+        <div class="ex-info">
+          <div class="mental-ex-name" style="${done?'text-decoration:line-through;opacity:0.5':''}">${ex.name}</div>
+          <div class="mental-ex-detail">${ex.detail}</div>
+          ${ex.note?`<div class="mental-ex-note">${ex.note}</div>`:''}
+        </div>
+      </div>`;
+    });
+    phasesHtml+=`<div class="mental-phase-title">${ph.name}</div>${exHtml}`;
+  });
+
+  const journalVal=loadJournal(activeMentalDay);
+  const journalHtml=`<div class="journal-section">
+    <div class="journal-label">📓 MI DIARIO DE HOY <span class="journal-saved-note" id="journalSavedNote_${activeMentalDay}">✓ Guardado</span></div>
+    <textarea class="journal-textarea" id="journalText_${activeMentalDay}" placeholder="Escribe aquí tus reflexiones, decisiones, aprendizajes del día...">${journalVal}</textarea>
+    <button class="journal-save-btn" onclick="saveJournal(${activeMentalDay})">💾 GUARDAR DIARIO</button>
+  </div>`;
+
+  content.innerHTML=`<div class="quote-card"><div class="quote-text">"${q.text}"</div><div class="quote-author">— ${q.author}</div></div>
+  <div class="mental-card">
+    <div class="mental-banner"><div class="mental-icon">${mt.icon}</div><div class="mental-info"><div class="mental-origin">${mt.origin}</div><div class="mental-name">${mt.name}</div><div class="mental-meta"><span class="mental-tag">⏱ ${mt.duration}</span><span class="mental-tag">🔥 ${mt.intensity}</span><span class="mental-tag">🎯 ${mt.focus}</span></div></div></div>
+    <div class="mental-body"><div class="mental-briefing">${mt.briefing}</div>${phasesHtml}${journalHtml}</div>
+    <div class="mental-progress-wrap"><div class="mental-progress-info"><div class="mental-progress-label">PROGRESO MENTAL</div><div class="mental-progress-pct">${doneEx}/${totalEx} — ${pct}%</div></div><div class="mental-bar-bg"><div class="mental-bar-fill" style="width:${pct}%"></div></div></div>
+    <div class="mental-done-stamp ${allDone?'show':''}">🧠 MENTE FORJADA — "MENS SANA IN CORPORE SANO"</div>
+  </div>`;
+}
+function selectMDay(d){activeMentalDay=d;renderMental();}
+
+// ══════════════════════════════════════════════
+// LOGROS / BADGES
+// ══════════════════════════════════════════════
+function checkBadges(){
+  BADGES.forEach(b=>{
+    const key='badge_'+b.id;
+    if(!localStorage.getItem(key)&&b.check()){
+      localStorage.setItem(key,new Date().toLocaleDateString('es'));
+      showToast('🏆 LOGRO: '+b.name);
+      fireConfetti();
+    }
+  });
+}
+
+function renderLogros(){
+  // badges
+  let html='';
+  BADGES.forEach(b=>{
+    const key='badge_'+b.id;
+    const date=localStorage.getItem(key);
+    const unlocked=!!date||b.check();
+    html+=`<div class="badge-card ${unlocked?'unlocked':'locked'}">
+      <span class="badge-emoji">${b.emoji}</span>
+      <div class="badge-name">${b.name}</div>
+      <div class="badge-desc">${b.desc}</div>
+      ${unlocked&&date?`<div class="badge-date">${date}</div>`:''}
+    </div>`;
+  });
+  document.getElementById('badgesGrid').innerHTML=html;
+
+  // records
+  const recKeys=[];
+  for(let k in localStorage){if(k.startsWith('record_'))recKeys.push(k);}
+  let rHtml='';
+  if(!recKeys.length){rHtml='<div class="records-row"><div class="records-row-name" style="color:var(--text-mid);font-size:12px;">Aún no tienes récords. Completa ejercicios y guarda tus resultados.</div></div>';}
+  else{
+    recKeys.forEach(k=>{
+      const name=k.replace('record_','');
+      const r=JSON.parse(localStorage.getItem(k)||'[]');
+      if(r.length){rHtml+=`<div class="records-row"><div class="records-row-name">${name}</div><div class="records-row-val">${r[0].value}</div><div class="records-row-date">${r[0].date}</div></div>`;}
+    });
+  }
+  document.getElementById('recordsTable').innerHTML=rHtml;
+}
+
+// ══════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════
+render();
+updateTimerDisplay();
+checkBadges();
+</script>
+</body>
+</html>
